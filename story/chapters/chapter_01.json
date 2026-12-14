@@ -1,0 +1,14 @@
+{
+  "id": "chapter_01",
+  "title": "Capitolo I — Il paese non dorme",
+  "order": 1,
+  "missions": [
+    { "id": "buonanotte_biscottino", "file": "missions/buonanotte_biscottino.json", "order": 0, "block": 1 },
+    { "id": "puliziari", "file": "missions/puliziari.json", "order": 1, "block": 1 },
+    { "id": "porco_di_sandrine", "file": "missions/porco_di_sandrine.json", "order": 2, "block": 1 },
+    { "id": "brucia_bagascia_brucia", "file": "missions/brucia_bagascia_brucia.json", "order": 3, "block": 1 },
+    { "id": "le_ragazze_vogliono_solo_divertirsi", "file": "missions/le_ragazze_vogliono_solo_divertirsi.json", "order": 4, "block": 2 },
+    { "id": "camora_no_ghiuva", "file": "missions/camora_no_ghiuva.json", "order": 5, "block": 2 },
+    { "id": "buongiorno_zio", "file": "missions/buongiorno_zio.json", "order": 6, "block": 2 }
+  ]
+}

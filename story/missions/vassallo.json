@@ -1,0 +1,49 @@
+{
+  "id": "vassallo",
+  "chapter_id": "secondarie",
+  "order": 5,
+  "title": "vassallo",
+  "summary": "Vassallo vuole parlare, ma i suoi non sono d'accordo.",
+  "note": "Vassallo vuole parlare, ma i suoi non sono d'accordo.",
+  "available_at_start": true,
+  "prerequisites": null,
+  "gameplay_mission_id": "",
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "previous_ids": [],
+  "type": "obiettivo",
+  "call": null,
+  "waypoint": null,
+  "debug_launch": true,
+  "completion_mode": "objectives",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi Vassallo",
+      "id": "reach_vassallo",
+      "event": "waypoint_reached:vassallo"
+    },
+    {
+      "target": 4,
+      "description": "Libera la strada a Vassallo",
+      "id": "clear_vassallo",
+      "event": "kill"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 200
+    },
+    {
+      "type": "flag",
+      "id": "vassallo_done",
+      "amount": 1
+    }
+  ],
+  "brief_objective": "Raggiungi Vassallo",
+  "script": "res://story/scripts/vassallo.gd"
+}

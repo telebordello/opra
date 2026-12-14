@@ -1,0 +1,51 @@
+{
+  "id": "ce_un_passiu",
+  "chapter_id": "da_assegnare",
+  "order": 4,
+  "title": "C'è un passiu...",
+  "summary": "Pian del Lago sembra tranquilla soltanto da lontano. Ogni strada nasconde un conto in sospeso e ogni abitante ha una versione diversa dei fatti.",
+  "note": "Ripulisci Pian del Lago e rimetti in ordine quello che il paese finge di non vedere.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "brucia_bagascia_brucia"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi Pian del Lago",
+      "id": "reach_pian_del_lago",
+      "event": "waypoint_reached:ce_un_passiu"
+    },
+    {
+      "target": 4,
+      "description": "Rimetti in ordine Pian del Lago",
+      "id": "settle_debts",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 200
+    },
+    {
+      "type": "flag",
+      "id": "ce_un_passiu_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "script": "res://story/scripts/ce_un_passiu.gd",
+  "type": "obiettivo",
+  "debug_launch": true,
+  "brief_objective": "Raggiungi Pian del Lago"
+}

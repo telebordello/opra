@@ -1,0 +1,51 @@
+{
+  "id": "sottosopra",
+  "chapter_id": "chapter_02",
+  "order": 1,
+  "title": "Sottosopra",
+  "summary": "Davanti al tribunale c’è un locale che ha bisogno di una soglia nuova. Il marmo giusto, però, si trova dalla parte sbagliata della città e nessuno vuole ammettere chi l’abbia ordinato.",
+  "note": "Recupera e posa la soglia di marmo al bar di fronte al tribunale.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "lisola_che_non_ce"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il bar di fronte al tribunale",
+      "id": "reach_bar",
+      "event": "waypoint_reached:sottosopra"
+    },
+    {
+      "target": 4,
+      "description": "Prendi la soglia di marmo",
+      "id": "take_marble",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 220
+    },
+    {
+      "type": "flag",
+      "id": "sottosopra_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Metti la soglia di marmo al bar di fronte il tribunale",
+  "script": "res://story/scripts/sottosopra.gd",
+  "debug_launch": true
+}

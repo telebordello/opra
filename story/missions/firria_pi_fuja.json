@@ -1,0 +1,46 @@
+{
+  "objective_mode": "all",
+  "id": "firria_pi_fuja",
+  "dialogue_trigger": "start",
+  "completion_mode": "objectives",
+  "type": "obiettivo",
+  "title": "Firria pi fujà",
+  "description": "Scappa",
+  "brief_objective": "Scappa",
+  "debug_launch": true,
+  "dialogue": null,
+  "chapter_id": "secondarie",
+  "order": 2,
+  "previous_ids": [],
+  "prerequisites": null,
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il capanno",
+      "id": "reach_firria",
+      "event": "waypoint_reached:firria_pi_fuja"
+    },
+    {
+      "target": 1,
+      "description": "Fuggi con il Pandino",
+      "id": "escape_pandino",
+      "event": "vehicle_entered"
+    }
+  ],
+  "script": "res://story/scripts/firria_pi_fuja.gd",
+  "available_at_start": true,
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 150
+    },
+    {
+      "type": "flag",
+      "id": "firria_pi_fuja_done",
+      "amount": 1
+    }
+  ],
+  "summary": "Hanno bruciato il capanno. Non c'e' piu' niente da salvare: corri al Pandino.",
+  "note": "Hanno bruciato il capanno. Non c'e' piu' niente da salvare: corri al Pandino."
+}

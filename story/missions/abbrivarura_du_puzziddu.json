@@ -1,0 +1,46 @@
+{
+  "objective_mode": "all",
+  "id": "abbrivarura_du_puzziddu",
+  "dialogue_trigger": "start",
+  "completion_mode": "objectives",
+  "type": "obiettivo",
+  "title": "Abbrivarura du puzziddu",
+  "description": "",
+  "brief_objective": "Segui la pista del puzziddu",
+  "debug_launch": true,
+  "dialogue": null,
+  "chapter_id": "secondarie",
+  "order": 3,
+  "previous_ids": [],
+  "prerequisites": null,
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Segui la pista del puzziddu",
+      "id": "reach_puzziddu",
+      "event": "waypoint_reached:abbrivarura_du_puzziddu"
+    },
+    {
+      "target": 3,
+      "description": "Ferma i tre che stanno nascondendo qualcosa",
+      "id": "stop_puzziddu",
+      "event": "kill"
+    }
+  ],
+  "script": "res://story/scripts/abbrivarura_du_puzziddu.gd",
+  "available_at_start": true,
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 100
+    },
+    {
+      "type": "flag",
+      "id": "abbrivarura_du_puzziddu_done",
+      "amount": 1
+    }
+  ],
+  "summary": "Da quella parte arriva un puzzo che non promette niente di buono.",
+  "note": "Da quella parte arriva un puzzo che non promette niente di buono."
+}

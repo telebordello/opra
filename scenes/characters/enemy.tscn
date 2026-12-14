@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/enemy.gd" id="1_enemy"]
+[ext_resource type="Shader" path="res://assets/shaders/lowpoly.gdshader" id="2_shader"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_enemy"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_enemy"]
+radius = 0.25
+height = 0.5
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_horn"]
+top_radius = 0.0
+bottom_radius = 0.05
+height = 0.2
+radial_segments = 4
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.035
+height = 0.07
+radial_segments = 4
+rings = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_body"]
+shader = ExtResource("2_shader")
+shader_parameter/albedo_color = Color(0.5, 0.55, 0.4, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_horn"]
+shader = ExtResource("2_shader")
+shader_parameter/albedo_color = Color(0.86, 0.8, 0.66, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.1, 1)
+
+[node name="Enemy" type="CharacterBody3D"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_enemy")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_enemy")
+material_override = SubResource("ShaderMaterial_body")
+
+[node name="HornL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.906, -0.423, 0, 0.423, 0.906, 0, 0, 0, 1, -0.12, 0.24, -0.02)
+mesh = SubResource("CylinderMesh_horn")
+material_override = SubResource("ShaderMaterial_horn")
+
+[node name="HornR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.906, 0.423, 0, -0.423, 0.906, 0, 0, 0, 1, 0.12, 0.24, -0.02)
+mesh = SubResource("CylinderMesh_horn")
+material_override = SubResource("ShaderMaterial_horn")
+
+[node name="EyeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.06, -0.21)
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.06, -0.21)
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_eye")
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.15, 0.1, 1)
+light_energy = 0.8
+omni_range = 3.0

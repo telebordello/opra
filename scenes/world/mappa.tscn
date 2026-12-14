@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mappa.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/world/map_marker.gd" id="15_marker"]
+[ext_resource type="Texture2D" path="res://assets/models/mappa/monumento_atlas.png" id="2_atlas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_01.obj" id="3_p01"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_02.obj" id="4_p02"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_03.obj" id="5_p03"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_04.obj" id="6_p04"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_05.obj" id="7_p05"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_06.obj" id="8_p06"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_07.obj" id="9_p07"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_08.obj" id="10_p08"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_09.obj" id="11_p09"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_10.obj" id="12_p10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_11.obj" id="13_p11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mappa/parte_12.obj" id="14_p12"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atlas"]
+albedo_texture = ExtResource("2_atlas")
+roughness = 0.55
+metallic_specular = 0.65
+clearcoat_enabled = true
+clearcoat = 0.25
+clearcoat_roughness = 0.35
+texture_filter = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_safety"]
+size = Vector3(111.3, 1, 71.6)
+
+[node name="Mappa" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Parte01" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_p01")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte02" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_p02")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte03" type="MeshInstance3D" parent="."]
+mesh = ExtResource("5_p03")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte04" type="MeshInstance3D" parent="."]
+mesh = ExtResource("6_p04")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte05" type="MeshInstance3D" parent="."]
+mesh = ExtResource("7_p05")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte06" type="MeshInstance3D" parent="."]
+mesh = ExtResource("8_p06")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte07" type="MeshInstance3D" parent="."]
+mesh = ExtResource("9_p07")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte08" type="MeshInstance3D" parent="."]
+mesh = ExtResource("10_p08")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte09" type="MeshInstance3D" parent="."]
+mesh = ExtResource("11_p09")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte10" type="MeshInstance3D" parent="."]
+mesh = ExtResource("12_p10")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte11" type="MeshInstance3D" parent="."]
+mesh = ExtResource("13_p11")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="Parte12" type="MeshInstance3D" parent="."]
+mesh = ExtResource("14_p12")
+material_override = SubResource("StandardMaterial3D_atlas")
+
+[node name="SafetyFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, -0.52, 12.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafetyFloor"]
+shape = SubResource("BoxShape3D_safety")
+
+[node name="MarkerPartenza" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38)
+script = ExtResource("15_marker")
+label = "PUNTO DI PARTENZA"
+color = Color(0.95, 0.72, 0.2, 1)
+shape = "circle"
+on_radar = true
+
+[node name="MarkerPandino" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 34)
+script = ExtResource("15_marker")
+label = "PANDINO"
+color = Color(0.75, 0.85, 0.95, 1)
+shape = "square"
+on_radar = true
+
+[node name="MarkerFreddy" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 34.5)
+script = ExtResource("15_marker")
+label = "FREDDY MUNNIZZA"
+color = Color(0.85, 0.35, 0.25, 1)
+shape = "square"
+on_radar = true
+
+[node name="MarkerIncontro" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 33)
+script = ExtResource("15_marker")
+label = "INCONTRO"
+color = Color(0.95, 0.8, 0.25, 1)
+shape = "circle"
+on_radar = true
+
+[node name="MarkerPiazza" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26)
+script = ExtResource("15_marker")
+label = "PIAZZA"
+color = Color(0.55, 0.8, 0.65, 1)
+shape = "diamond"
+on_radar = false
+
+[node name="MarkerMonumento" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+script = ExtResource("15_marker")
+label = "MONUMENTO"
+color = Color(0.9, 0.9, 0.75, 1)
+shape = "diamond"
+on_radar = false

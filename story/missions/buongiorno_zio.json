@@ -1,0 +1,36 @@
+{
+  "id": "buongiorno_zio",
+  "chapter_id": "chapter_01",
+  "order": 7,
+  "title": "Buongiorno, Zio",
+  "summary": "Un vecchio debito torna a galla insieme a una notizia che nessuno voleva sentire: lo zio potrebbe non essere perduto. Per riportarlo indietro servirà qualcosa di più di una preghiera.",
+  "note": "Trova il modo di riportare in vita lo zio.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "camora_no_ghiuva"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Riporta in vita lo zio",
+      "id": "reach_zio",
+      "event": "waypoint_reached:buongiorno_zio"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Riporta in vita lo zio",
+  "script": "res://story/scripts/buongiorno_zio.gd",
+  "debug_launch": true,
+  "block": 2
+}

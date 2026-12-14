@@ -1,0 +1,53 @@
+{
+  "id": "lo_sbaratto",
+  "chapter_id": "chapter_02",
+  "order": 6,
+  "title": "Lo Sbaratto",
+  "summary": "In una stanza buia Totò Matricer recita Pinball Wizard. Biscottino si avvicina al flipper e lo sabota: bisogna sbarattarlo.",
+  "note": "Minigioco del flipper: raggiungi il punteggio obiettivo mentre Biscottino sabota. Si sblocca dopo Habemus Papam.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "habemus_papam"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il punteggio obiettivo mentre Biscottino sbaratta il flipper",
+      "id": "target_score",
+      "event": "lo_sbaratto_complete"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 400
+    },
+    {
+      "type": "flag",
+      "id": "lo_sbaratto_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [
+    "pinball_wizard"
+  ],
+  "completion_mode": "manual",
+  "debug_launch": true,
+  "pinball": {
+    "target_score": 1500,
+    "audio": "res://assets/audio/radio/Pinball_Wizard.mp3",
+    "sabotage_difficulty": 0.55,
+    "start_at_seconds": 30
+  },
+  "type": "minigioco",
+  "description": "Minigioco del flipper: raggiungi il punteggio obiettivo mentre Biscottino sabota",
+  "brief_objective": "Raggiungi il punteggio obiettivo mentre Biscottino sbaratta il flipper",
+  "script": "res://story/scripts/lo_sbaratto.gd",
+  "use_script_flow": true
+}

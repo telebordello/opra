@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://chkw5fluv6q8e"]
+
+[ext_resource type="Script" uid="uid://mt3ohim2fuqd" path="res://scripts/ui/start_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bxtnue35jy5q2" path="res://scripts/audio/music_player.gd" id="2_music"]
+[ext_resource type="Texture2D" path="res://assets/images/maps/atlas_diner.png" id="3_map"]
+[ext_resource type="Shader" path="res://assets/shaders/menu_map_backdrop.gdshader" id="4_backdrop_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop"]
+shader = ExtResource("4_backdrop_shader")
+shader_parameter/blur_px = 2.5
+
+[node name="StartMenu" type="CanvasLayer" unique_id=710202470]
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1878912809]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.102, 0.102, 0.102, 1)
+
+[node name="MapBackdrop" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_map")
+stretch_mode = 6
+material = SubResource("ShaderMaterial_backdrop")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=771032059]
+script = ExtResource("2_music")
+track_path = "res://assets/audio/radio/San_Cataldo_Is_Burning.wav"

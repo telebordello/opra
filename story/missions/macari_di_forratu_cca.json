@@ -1,0 +1,51 @@
+{
+  "id": "macari_di_forratu_cca",
+  "chapter_id": "chapter_02",
+  "order": 3,
+  "title": "Macari Di forratu cca",
+  "summary": "Il Comune vuole organizzare un evento culturale. Peppe propone i Pink Floyd: il problema non è convincere la band, ma convincere il Comune che sia una buona idea.",
+  "note": "Porta i Pink Floyd a suonare al Comune.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "paterno_incident"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Vai al Comune",
+      "id": "reach_comune",
+      "event": "waypoint_reached:macari_di_forratu_cca"
+    },
+    {
+      "target": 4,
+      "description": "Convinci il Comune",
+      "id": "convince_council",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 260
+    },
+    {
+      "type": "flag",
+      "id": "macari_di_forratu_cca_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Porta i Pink Floyd a suonare al comune",
+  "script": "res://story/scripts/macari_di_forratu_cca.gd",
+  "debug_launch": true
+}

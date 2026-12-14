@@ -1,0 +1,38 @@
+{
+  "id": "porco_di_sandrine",
+  "chapter_id": "chapter_01",
+  "order": 2,
+  "title": "Porco Di, Sandrine",
+  "summary": "Una turista belga è sparita. Prima che qualcuno denunci la scomparsa, la rete è già piena di sue immagini private diffuse senza consenso. La radio del Pandino collega i due fatti. Peppe deve capire chi sta lucrando sulla sua assenza.",
+  "note": "Segui la traccia lasciata dalla radio e ricostruisci la scomparsa di Sandrine.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "puliziari"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Recupera i nudi di la Birgisa",
+      "id": "reach_panda",
+      "event": "waypoint_reached:porco_di_sandrine"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "unlock_event": "vehicle_entered",
+  "offer_label": "▸  INDAGA SULLA SCOMPARSA DI SANDRINE",
+  "type": "obiettivo",
+  "brief_objective": "Recupera i nudi di la Birgisa",
+  "script": "res://story/scripts/porco_di_sandrine.gd",
+  "debug_launch": true,
+  "block": 1
+}

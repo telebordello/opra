@@ -1,0 +1,49 @@
+{
+  "id": "santaera",
+  "chapter_id": "secondarie",
+  "order": 6,
+  "title": "santaera",
+  "summary": "Santaera dice di conoscere una via che sulle mappe non c'e'.",
+  "note": "Santaera dice di conoscere una via che sulle mappe non c'e'.",
+  "available_at_start": true,
+  "prerequisites": null,
+  "gameplay_mission_id": "",
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "previous_ids": [],
+  "type": "obiettivo",
+  "call": null,
+  "waypoint": null,
+  "debug_launch": true,
+  "completion_mode": "objectives",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Segui Santaera",
+      "id": "reach_santaera",
+      "event": "waypoint_reached:santaera"
+    },
+    {
+      "target": 1,
+      "description": "Segui Santaera con il Pandino",
+      "id": "follow_santaera",
+      "event": "vehicle_entered"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 300
+    },
+    {
+      "type": "flag",
+      "id": "santaera_done",
+      "amount": 1
+    }
+  ],
+  "brief_objective": "Segui Santaera",
+  "script": "res://story/scripts/santaera.gd"
+}

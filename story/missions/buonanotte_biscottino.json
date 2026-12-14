@@ -1,0 +1,35 @@
+{
+  "id": "buonanotte_biscottino",
+  "chapter_id": "chapter_01",
+  "order": 0,
+  "title": "Buonanotte, Biscottino",
+  "summary": "La prima notte finisce male. Peppe si risveglia in un paese impossibile, dove Biscottino gli parla come se sapesse già tutto quello che deve ancora succedere.",
+  "note": "Sopravvivi alla prima notte e ascolta il sogno fino alla fine.",
+  "available_at_start": true,
+  "prerequisites": null,
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Peppe si sogna il paese vuoto",
+      "id": "reach_square",
+      "event": "waypoint_reached:buonanotte_biscottino"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "evento",
+  "brief_objective": "",
+  "description": "Peppe si sogna il paese vuoto",
+  "script": "res://story/scripts/buonanotte_biscottino.gd",
+  "debug_launch": true,
+  "block": 1
+}

@@ -1,0 +1,13 @@
+{
+  "id": "da_assegnare",
+  "title": "Extra / da assegnare",
+  "order": 99,
+  "unassigned": true,
+  "missions": [
+    {
+      "id": "ce_un_passiu",
+      "file": "missions/ce_un_passiu.json",
+      "order": 0
+    }
+  ]
+}
