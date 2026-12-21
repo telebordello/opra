@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/sanatorio/sanatorio_main.gd" id="1_san"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="2_player"]
+
+[node name="Sanatorio" type="Node3D"]
+script = ExtResource("1_san")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]

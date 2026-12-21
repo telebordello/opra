@@ -1,0 +1,41 @@
+{
+  "id": "habemus_papam",
+  "chapter_id": "chapter_02",
+  "order": 5,
+  "title": "Habemus Papam",
+  "summary": "Una fumata, una diretta e una decisione presa da persone che non dovrebbero avere alcuna autorità. Il paese aspetta un annuncio. Peppe ha già preparato il suo.",
+  "note": "Concludi il piano e porta a termine il trolling.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "sono_pazzo_di_te"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Trolling",
+      "id": "reach_trolling",
+      "event": "waypoint_reached:habemus_papam"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 200
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "script": "res://story/scripts/habemus_papam.gd",
+  "type": "evento",
+  "debug_launch": true,
+  "description": "Trolling",
+  "brief_objective": "Trolling"
+}

@@ -1,0 +1,51 @@
+{
+  "objective_mode": "all",
+  "id": "barbaglio",
+  "dialogue_trigger": "start",
+  "completion_mode": "objectives",
+  "type": "obiettivo",
+  "title": "Barbaglio",
+  "description": "Incontra tuo cugino",
+  "brief_objective": "Incontra tuo cugino",
+  "debug_launch": true,
+  "dialogue": null,
+  "chapter_id": "secondarie",
+  "order": 0,
+  "previous_ids": [],
+  "prerequisites": null,
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Incontra tuo cugino",
+      "id": "reach_barbaglio",
+      "event": "waypoint_reached:barbaglio"
+    },
+    {
+      "target": 3,
+      "description": "Allontana i rivali",
+      "id": "clear_rivals",
+      "event": "kill"
+    }
+  ],
+  "script": "res://story/scripts/barbaglio.gd",
+  "available_at_start": true,
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 120
+    },
+    {
+      "type": "flag",
+      "id": "barbaglio_done",
+      "amount": 1
+    },
+    {
+      "type": "item",
+      "id": "birra",
+      "amount": 1
+    }
+  ],
+  "summary": "Vai al bar Baglio: tuo cugino ti aspetta, ma non e' solo.",
+  "note": "Vai al bar Baglio: tuo cugino ti aspetta, ma non e' solo."
+}

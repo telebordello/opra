@@ -1,0 +1,73 @@
+{
+  "id": "non_ti_ho_detto_niente",
+  "chapter_id": "chapter_01",
+  "order": 1,
+  "title": "Non ti ho detto niente",
+  "summary": "Totò ti chiama: bisogna parlarsi da Lupo. Il paese è nervoso, i Maonzesi assediano le strade, e la conversazione finisce prima del previsto.",
+  "note": "Raggiungi Totò, reggi la rissa su due fronti, poi rientra in macchina: la radio ha una notizia da darti.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "buonanotte_biscottino"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "id": "reach_lupo",
+      "event": "waypoint_reached:non_ti_ho_detto_niente",
+      "target": 1,
+      "description": "Raggiungi Totò da Lupo"
+    },
+    {
+      "id": "defeat_maonzesi",
+      "event": "kill",
+      "target": 4,
+      "description": "Affronta i Maonzesi che assaltano il paese"
+    },
+    {
+      "id": "take_ride",
+      "event": "vehicle_entered",
+      "target": 1,
+      "description": "Prendi la macchina di Totò"
+    },
+    {
+      "id": "hear_news",
+      "event": "radio_news_heard",
+      "target": 1,
+      "description": "Ascolta la radio durante il viaggio verso casa"
+    },
+    {
+      "id": "park_car",
+      "event": "car_parked",
+      "target": 1,
+      "description": "Parcheggia e scendi dall'auto"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "manual",
+  "events": [],
+  "rewards": [
+    {
+      "type": "flag",
+      "id": "toto_car_taken",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": {
+    "caption": "TOTÒ MATRICER TI STA CHIAMANDO",
+    "reminder": "MISSIONE: TOTÒ MATRICER",
+    "caller": "TOTÒ MATRICER",
+    "answer_button": "RISPONDI",
+    "sfx": "SFX_PHONE_CALL_TOTO"
+  },
+  "type": "obiettivo",
+  "brief_objective": "Incontra Totò da Lupo",
+  "description": "Il cugino, una rissa, un'auto in prestito e la radio accesa.",
+  "script": "res://story/scripts/non_ti_ho_detto_niente.gd",
+  "chain_next": "porco_di_sandrine",
+  "debug_launch": true,
+  "block": 1
+}

@@ -1,0 +1,56 @@
+{
+  "id": "sono_pazzo_di_te",
+  "chapter_id": "chapter_02",
+  "order": 4,
+  "title": "Sono pazzo di te",
+  "summary": "Il commissariato ha smesso da tempo di proteggere qualcuno. Peppe decide che è arrivato il momento di cambiare gli equilibri, anche se nessuno ha chiesto il suo parere.",
+  "note": "Sottrai il controllo del territorio al commissariato.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "macari_di_forratu_cca"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il punto indicato",
+      "id": "reach_station",
+      "event": "waypoint_reached:sono_pazzo_di_te"
+    },
+    {
+      "target": 6,
+      "description": "Spodesta il commissariato",
+      "id": "take_territory",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 350
+    },
+    {
+      "type": "flag",
+      "id": "sono_pazzo_di_te_done",
+      "amount": 1
+    },
+    {
+      "type": "item",
+      "id": "birra",
+      "amount": 2
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Prendi il controllo del territorio",
+  "script": "res://story/scripts/sono_pazzo_di_te.gd",
+  "debug_launch": true
+}

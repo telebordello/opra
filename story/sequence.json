@@ -1,0 +1,32 @@
+{
+  "id": "main_sequence",
+  "description": "DOCUMENTAZIONE della catena narrativa. Nota: il codice non legge questo file. La progressione reale vive nei campi 'prerequisites' e 'available_at_start' dei file story/missions/*.json e viene applicata da StoryMissionManager.refresh_unlocks(). Aggiornare entrambi quando si cambia l'ordine.",
+  "chapter": "chapter_01",
+  "steps": [
+    { "id": "biscottino", "mission": "buonanotte_biscottino", "objectives": ["reach_infanzia", "talk_biscottino", "take_coppola"], "description": "La chiamata sconosciuta, l'incontro con Biscottino e la coppola." },
+    { "id": "toto", "mission": "non_ti_ho_detto_niente", "objectives": ["reach_lupo", "defeat_maonzesi", "take_ride", "hear_news"], "description": "Totò da Lupo, la rissa coi Maonzesi, l'auto e la notizia radiofonica." },
+    { "id": "sandrine", "mission": "porco_di_sandrine", "objectives": ["reach_garage", "open_garage", "use_computer", "find_sandrine"], "description": "Il garage, il computer e l'indagine sui profili di Sandrine." },
+    { "id": "tutorial_toto", "mission": "puliziari", "trigger": "phone_reminder", "description": "Dopo la catena demo: chiamata di Totò Matricer e tutorial di combattimento." },
+    { "id": "woods", "mission": "brucia_bagascia_brucia", "objectives": ["escape_pandino"], "description": "The Woods, rogo e fuga armata fino al Pandino." },
+    { "id": "bar_baglio", "mission": "le_ragazze_vogliono_solo_divertirsi", "objectives": ["build_bar"], "description": "Raggiungi il lotto del Bar Baglio." },
+    { "id": "appalto", "mission": "camora_no_ghiuva", "objectives": ["win_tender"], "description": "Sconfiggi 6 rivali per l'appalto." },
+    { "id": "zio", "mission": "buongiorno_zio", "objectives": ["reach_zio"], "description": "Raggiungi il punto del vecchio debito: chiude il Capitolo I." },
+    { "id": "isola", "mission": "lisola_che_non_ce", "objectives": ["find_santaera", "silence_scouts"], "description": "Capitolo II: trova Santaera e la sua isola." },
+    { "id": "sottosopra", "mission": "sottosopra", "objectives": ["reach_bar", "take_marble"], "description": " La soglia di marmo per il bar di fronte al tribunale." },
+    { "id": "paterno", "mission": "paterno_incident", "objectives": ["reach_caffe", "question_witnesses"], "description": "Il caffè della gotica e l'incidente diplomatico." },
+    { "id": "pink", "mission": "macari_di_forratu_cca", "objectives": ["reach_comune", "convince_council"], "description": "Porta i Pink Floyd a suonare al Comune." },
+    { "id": "commissariato", "mission": "sono_pazzo_di_te", "objectives": ["reach_station", "take_territory"], "description": "Spodesta il commissariato." },
+    { "id": "trolling", "mission": "habemus_papam", "objectives": ["reach_trolling"], "description": "Habemus Papam." },
+    { "id": "sbaratto", "mission": "lo_sbaratto", "objectives": ["target_score"], "description": "Minigioco del flipper: chiude il Capitolo II." }
+  ],
+  "side_steps": [
+    { "id": "barbaglio", "mission": "barbaglio" },
+    { "id": "bomba", "mission": "allarme_bomba_processo" },
+    { "id": "fuja", "mission": "firria_pi_fuja" },
+    { "id": "puzziddu", "mission": "abbrivarura_du_puzziddu" },
+    { "id": "mosca", "mission": "la_mosca" },
+    { "id": "vassallo", "mission": "vassallo" },
+    { "id": "santaera", "mission": "santaera" },
+    { "id": "passiu", "mission": "ce_un_passiu" }
+  ]
+}

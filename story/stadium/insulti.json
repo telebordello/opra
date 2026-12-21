@@ -1,0 +1,60 @@
+{
+	"title": "GARA DI BASTIMIE",
+	"subtitle": "Stadio Comunale San Cataldo - Curva Nord",
+	"prompts": [
+		"BERSAGLIO: IL PORTIERE AVVERSARIO",
+		"BERSAGLIO: L'ARBITRO",
+		"BERSAGLIO: QUELLO DELLA VAR",
+		"BERSAGLIO: IL TELECRONISTA",
+		"BERSAGLIO: IL SETTORE OSPITI",
+		"BERSAGLIO: IL PALLONE"
+	],
+	"fragments": [
+		{"id": "portieri", "text": "u portieri", "slot": 0, "punch": 4},
+		{"id": "arbitru", "text": "l'arbitru", "slot": 0, "punch": 5},
+		{"id": "guardalinee", "text": "u guardalinee", "slot": 0, "punch": 3},
+		{"id": "var", "text": "u var", "slot": 0, "punch": 4},
+		{"id": "telecronista", "text": "u telecronista", "slot": 0, "punch": 3},
+		{"id": "palluni", "text": "u palluni", "slot": 0, "punch": 2},
+		{"id": "capo", "text": "u capo curva", "slot": 0, "punch": 4},
+
+		{"id": "melone", "text": "di melone", "slot": 1, "punch": 4},
+		{"id": "testa", "text": "senza testa", "slot": 1, "punch": 3},
+		{"id": "notti", "text": "a notti", "slot": 1, "punch": 3},
+		{"id": "minchia", "text": "minchia", "slot": 1, "punch": 5},
+		{"id": "stunatu", "text": "stunatu", "slot": 1, "punch": 4},
+		{"id": "fissa", "text": "a fissu", "slot": 1, "punch": 2},
+
+		{"id": "pedala", "text": "e pedala!", "slot": 2, "punch": 4},
+		{"id": "cogghiri", "text": "ma vaddi a cogghiri!", "slot": 2, "punch": 3},
+		{"id": "arriva", "text": "chi ci arriva?", "slot": 2, "punch": 3},
+		{"id": "abbrazzu", "text": "e t'abbrazzu!", "slot": 2, "punch": 4},
+		{"id": "agata", "text": "sant'Agata!", "slot": 2, "punch": 5},
+		{"id": "cavadda", "text": "e nonna cavadda!", "slot": 2, "punch": 4},
+		{"id": "ritorno", "text": "senza ritorno!", "slot": 2, "punch": 2}
+	],
+	"recipes": [
+		{"combo": ["portieri", "melone", "pedala"], "bonus": 12, "line": "IL PORTIERE SI TOCCA LA TESTA: «MINCHIA, CHE GOL!»"},
+		{"combo": ["arbitru", "minchia", "agata"], "bonus": 14, "line": "L'ARBITRO SI SEGNA SUL TACCUINO: HA CAPITO TUTTO."},
+		{"combo": ["var", "testa", "arriva"], "bonus": 10, "line": "LA VAR RIVEDE L'IMMAGINE E NON CI CAPISCE NIENTE."},
+		{"combo": ["telecronista", "stunatu", "cogghiri"], "bonus": 11, "line": "IL TELECRONISTA RESTA SENZA PAROLE. RECORD MONDIALE."},
+		{"combo": ["palluni", "notti", "ritorno"], "bonus": 9, "line": "IL PALLONE ESCE DALLO STADIO E NON TORNA PIU'."},
+		{"combo": ["capo", "minchia", "abbrazzu"], "bonus": 13, "line": "IL CAPO CURVA SI COMMUOVE: «QUESTA TE LA SEGNO»."}
+	],
+	"opponent_lines": [
+		"Sentite che voce tiene la Curva? E' mia.",
+		"Tu mi fai i versi? Io ti faccio la rima e pure il ritornello.",
+		"Aggiusta la lingua, che il tamburo ti corregge.",
+		"Questa la porto al baracchino e la faccio pagare.",
+		"Minchia, mi hai fatto venire voglia di bestemmiare in coro.",
+		"Non ti ho sentito: eri tu o il sax del vicino?"
+	],
+	"opponent_names": ["Bastemmiatore", "Il Bastemmiatore", "Mastro Bastemia"],
+	"reactions": [
+		{"min": 0, "label": "FISCHI"},
+		{"min": 10, "label": "MORMORIO"},
+		{"min": 18, "label": "OH!"},
+		{"min": 26, "label": "ULULATO"},
+		{"min": 34, "label": "OVAZIONE"}
+	]
+}

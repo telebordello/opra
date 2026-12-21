@@ -1,0 +1,72 @@
+{
+  "id": "puliziari",
+  "chapter_id": "chapter_01",
+  "order": 3,
+  "title": "Puliziari",
+  "summary": "MISSION_CLEAN_DESC",
+  "note": "Sequenza Totò Matricer → SCANNALI! → Biscottino: gli obiettivi gameplay restano visibili sulla HUD, la chiusura narrativa è del director.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "porco_di_sandrine"
+  },
+  "gameplay_mission_id": "puliziari",
+  "objectives": [
+    {
+      "target": 5,
+      "description": "OBJ_KILL",
+      "id": "kill_enemies",
+      "event": "kill"
+    },
+    {
+      "target": 1,
+      "description": "OBJ_DRINK",
+      "id": "drink_once",
+      "event": "drink"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Totò Matricer",
+        "text": "Pe, fallo, non ti spaventare Pe,",
+        "auto_advance_seconds": 4.2
+      }
+    ]
+  },
+  "dialogue_trigger": "manual",
+  "events": [],
+  "rewards": [
+    {
+      "type": "item",
+      "id": "birra",
+      "amount": 2
+    }
+  ],
+  "previous_ids": [
+    "mission_0_puliziari"
+  ],
+  "completion_mode": "objectives",
+  "call": {
+    "caption": "TOTÒ MATRICER TI STA CHIAMANDO",
+    "reminder": "MISSIONE: TOTÒ MATRICER",
+    "caller": "TOTÒ MATRICER",
+    "show_phone_screen": true,
+    "answer_button": "RISPONDI",
+    "sfx": "SFX_PHONE_CALL_TOTO",
+    "delay_seconds": 4.0,
+    "min_duration_seconds": 6.0
+  },
+  "waypoint": {
+    "mode": "random_map_point",
+    "margin": 6.0,
+    "spawn_after": "call_answered",
+    "event_on_arrive": "waypoint_reached:puliziari"
+  },
+  "type": "obiettivo",
+  "brief_objective": "Incontrati con Totò Matricer - Tutorial",
+  "script": "res://story/scripts/puliziari.gd",
+  "debug_launch": true,
+  "block": 1
+}

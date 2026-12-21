@@ -1,0 +1,134 @@
+[
+ {
+  "name": "L_idle_empty",
+  "arm": "L",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "L_hidden",
+  "arm": "L",
+  "frames": 3,
+  "loop": true
+ },
+ {
+  "name": "lighter_ignite",
+  "arm": "L",
+  "frames": 57,
+  "loop": false
+ },
+ {
+  "name": "lighter_idle",
+  "arm": "L",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "lighter_close",
+  "arm": "L",
+  "frames": 31,
+  "loop": false
+ },
+ {
+  "name": "flashlight_draw",
+  "arm": "L",
+  "frames": 23,
+  "loop": false
+ },
+ {
+  "name": "flashlight_idle",
+  "arm": "L",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "flashlight_shake",
+  "arm": "L",
+  "frames": 37,
+  "loop": false
+ },
+ {
+  "name": "flashlight_putaway",
+  "arm": "L",
+  "frames": 21,
+  "loop": false
+ },
+ {
+  "name": "R_idle_empty",
+  "arm": "R",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "R_hidden",
+  "arm": "R",
+  "frames": 3,
+  "loop": true
+ },
+ {
+  "name": "door_push",
+  "arm": "R",
+  "frames": 49,
+  "loop": false
+ },
+ {
+  "name": "pickup_inspect",
+  "arm": "R",
+  "frames": 101,
+  "loop": false
+ },
+ {
+  "name": "phone_raise",
+  "arm": "R",
+  "frames": 25,
+  "loop": false
+ },
+ {
+  "name": "phone_idle",
+  "arm": "R",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "phone_putaway",
+  "arm": "R",
+  "frames": 21,
+  "loop": false
+ },
+ {
+  "name": "read_note",
+  "arm": "B",
+  "frames": 111,
+  "loop": false
+ },
+ {
+  "name": "hide_cover_mouth",
+  "arm": "B",
+  "frames": 97,
+  "loop": false
+ },
+ {
+  "name": "jumpscare_flinch",
+  "arm": "B",
+  "frames": 41,
+  "loop": false
+ },
+ {
+  "name": "grabbed_struggle",
+  "arm": "B",
+  "frames": 49,
+  "loop": true
+ },
+ {
+  "name": "wounded_look",
+  "arm": "B",
+  "frames": 85,
+  "loop": false
+ },
+ {
+  "name": "death_fall",
+  "arm": "B",
+  "frames": 65,
+  "loop": false
+ }
+]

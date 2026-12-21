@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+display_name = "guardia"
+vision_radius = 24.0
+vision_cone_deg = 120.0
+personal_space = 2.6
+hearing_radius = 28.0
+notice_threshold = 0.2
+alert_threshold = 0.5
+flee_on_alert = false
+flee_speed = 1.7
+flee_distance = 3.0
+recover_after = 4.0
+voice_cooldown_sec = 8.0
+approach_on_alert = true
+approach_speed = 1.6
+reaction_delay_sec = 0.15
+retreat_personal_space = true
+chain_alert = true
+gesture_kind = &"stare"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+display_name = "curioso"
+vision_radius = 22.0
+vision_cone_deg = 100.0
+personal_space = 2.2
+hearing_radius = 30.0
+notice_threshold = 0.15
+alert_threshold = 0.75
+flee_on_alert = false
+flee_speed = 1.7
+flee_distance = 3.0
+recover_after = 5.0
+voice_cooldown_sec = 8.0
+gesture_kind = &"nod"

@@ -1,0 +1,23 @@
+{
+  "title": "TERMINALE · CASO SANDRINE",
+  "brief": "La radio ha parlato di una turista belga scomparsa. Questi sono i profili raccolti dalla rete del porto. Individua chi corrisponde a TUTTE le informazioni note e segnala i candidati.",
+  "clues": [
+    { "text": "Cittadina belga", "field": "nazionalita", "op": "eq", "value": "Belga" },
+    { "text": "Donna, tra i 25 e i 30 anni", "field": "eta", "op": "range", "value": [25, 30] },
+    { "text": "Capelli biondi", "field": "capelli", "op": "eq", "value": "biondi" },
+    { "text": "Occhi chiari", "field": "occhi", "op": "eq", "value": "chiari" },
+    { "text": "Vista l'ultima volta al porto", "field": "ultimo_avvistamento", "op": "eq", "value": "Porto" }
+  ],
+  "profiles": [
+    { "nome": "Sandrine Deval", "eta": 27, "nazionalita": "Belga", "capelli": "biondi", "occhi": "chiari", "professione": "Fotografa", "ultimo_avvistamento": "Porto" },
+    { "nome": "Marta Bossaerts", "eta": 29, "nazionalita": "Belga", "capelli": "biondi", "occhi": "chiari", "professione": "Turista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Elodie Peeters", "eta": 26, "nazionalita": "Belga", "capelli": "castani", "occhi": "chiari", "professione": "Guida turistica", "ultimo_avvistamento": "Porto" },
+    { "nome": "Lotte Van Acker", "eta": 31, "nazionalita": "Belga", "capelli": "biondi", "occhi": "chiari", "professione": "Turista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Cinzia Marotta", "eta": 27, "nazionalita": "Italiana", "capelli": "biondi", "occhi": "chiari", "professione": "Turista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Sandrine Delcourt", "eta": 24, "nazionalita": "Belga", "capelli": "biondi", "occhi": "chiari", "professione": "Studentessa", "ultimo_avvistamento": "Piazza" },
+    { "nome": "Anke Vermeulen", "eta": 28, "nazionalita": "Olandese", "capelli": "biondi", "occhi": "chiari", "professione": "Turista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Giulia Ferrante", "eta": 26, "nazionalita": "Italiana", "capelli": "castani", "occhi": "scuri", "professione": "Giornalista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Sarah Dubois", "eta": 27, "nazionalita": "Belga", "capelli": "biondi", "occhi": "scuri", "professione": "Turista", "ultimo_avvistamento": "Porto" },
+    { "nome": "Noor Claes", "eta": 23, "nazionalita": "Belga", "capelli": "rossi", "occhi": "chiari", "professione": "Cameriera", "ultimo_avvistamento": "Stazione" }
+  ]
+}

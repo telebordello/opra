@@ -1,0 +1,54 @@
+{
+  "id": "la_mosca",
+  "chapter_id": "secondarie",
+  "order": 4,
+  "title": "la_mosca",
+  "summary": "La Mosca e' tornata. Dice che nessuno al paese puo' piu' nascondersi.",
+  "note": "La Mosca e' tornata. Dice che nessuno al paese puo' piu' nascondersi.",
+  "available_at_start": true,
+  "prerequisites": null,
+  "gameplay_mission_id": "",
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "previous_ids": [],
+  "type": "obiettivo",
+  "call": null,
+  "waypoint": null,
+  "debug_launch": true,
+  "completion_mode": "objectives",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Trova La Mosca",
+      "id": "reach_mosca",
+      "event": "waypoint_reached:la_mosca"
+    },
+    {
+      "target": 5,
+      "description": "Colpisci la crew de La Mosca",
+      "id": "hit_mosca_crew",
+      "event": "kill"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 250
+    },
+    {
+      "type": "flag",
+      "id": "la_mosca_done",
+      "amount": 1
+    },
+    {
+      "type": "item",
+      "id": "sigaretta",
+      "amount": 2
+    }
+  ],
+  "brief_objective": "Trova La Mosca",
+  "script": "res://story/scripts/la_mosca.gd"
+}

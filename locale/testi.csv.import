@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://clic7bq7rs8g3"
+
+[deps]
+
+files=["res://locale/testi.it.translation", "res://locale/testi.scn.translation"]
+
+source_file="res://locale/testi.csv"
+dest_files=["res://locale/testi.it.translation", "res://locale/testi.scn.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

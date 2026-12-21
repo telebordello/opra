@@ -1,0 +1,52 @@
+{
+  "id": "paterno_incident",
+  "chapter_id": "chapter_02",
+  "order": 2,
+  "title": "Paternò Incident",
+  "summary": "Formaggio beve il caffè della gotica. Quello che dovrebbe essere un gesto insignificante diventa un incidente diplomatico, con testimoni, versioni discordanti e una quantità spropositata di rancore.",
+  "note": "Ricostruisci l’incidente e sistema il casino provocato da Formaggio.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "sottosopra"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il punto indicato",
+      "id": "reach_caffe",
+      "event": "waypoint_reached:paterno_incident"
+    },
+    {
+      "target": 3,
+      "description": "Ricostruisci l'incidente con i testimoni",
+      "id": "question_witnesses",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 180
+    },
+    {
+      "type": "flag",
+      "id": "paterno_incident_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "evento",
+  "brief_objective": "Raggiungi il punto indicato",
+  "description": "Formaggio si beve il caffè della gotica",
+  "script": "res://story/scripts/paterno_incident.gd",
+  "debug_launch": true
+}

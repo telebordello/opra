@@ -1,0 +1,59 @@
+{
+  "id": "buonanotte_biscottino",
+  "chapter_id": "chapter_01",
+  "order": 0,
+  "title": "Buonanotte, Biscottino",
+  "summary": "Una chiamata da un numero sconosciuto. Una voce che parla come quando eri bambino. Un posto che conoscevi e che ora è vuoto.",
+  "note": "Segui la chiamata fino al luogo dove giocavi da bambino: ascolta Biscottino e raccogli la coppola che lascia cadere.",
+  "available_at_start": true,
+  "prerequisites": null,
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "id": "reach_infanzia",
+      "event": "waypoint_reached:buonanotte_biscottino",
+      "target": 1,
+      "description": "Raggiungi il posto dove giocavate da bambini"
+    },
+    {
+      "id": "talk_biscottino",
+      "event": "biscottino_faded",
+      "target": 1,
+      "description": "Ascolta quello che Biscottino ha da dirti"
+    },
+    {
+      "id": "take_coppola",
+      "event": "coppola_taken",
+      "target": 1,
+      "description": "Raccogli la coppola caduta a terra"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "manual",
+  "events": [],
+  "rewards": [
+    {
+      "type": "flag",
+      "id": "biscottino_met",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": {
+    "caption": "NUMERO SCONOSCIUTO TI STA CHIAMANDO",
+    "reminder": "MISSIONE: NUMERO SCONOSCIUTO",
+    "caller": "NUMERO SCONOSCIUTO",
+    "answer_button": "RISPONDI",
+    "sfx": "SFX_PHONE_TAP"
+  },
+  "type": "obiettivo",
+  "brief_objective": "Raggiungi il luogo d'infanzia",
+  "description": "Una voce sconosciuta. Un posto che conosci da sempre.",
+  "script": "res://story/scripts/buonanotte_biscottino.gd",
+  "chain_next": "non_ti_ho_detto_niente",
+  "debug_launch": true,
+  "block": 1
+}

@@ -1,0 +1,48 @@
+{
+  "id": "secondarie",
+  "title": "Missioni secondarie",
+  "order": 90,
+  "unassigned": true,
+  "missions": [
+    {
+      "id": "barbaglio",
+      "file": "missions/barbaglio.json",
+      "order": 0
+    },
+    {
+      "id": "allarme_bomba_processo",
+      "file": "missions/allarme_bomba_processo.json",
+      "order": 1
+    },
+    {
+      "id": "firria_pi_fuja",
+      "file": "missions/firria_pi_fuja.json",
+      "order": 2
+    },
+    {
+      "id": "abbrivarura_du_puzziddu",
+      "file": "missions/abbrivarura_du_puzziddu.json",
+      "order": 3
+    },
+    {
+      "id": "la_mosca",
+      "file": "missions/la_mosca.json",
+      "order": 4
+    },
+    {
+      "id": "vassallo",
+      "file": "missions/vassallo.json",
+      "order": 5
+    },
+    {
+      "id": "santaera",
+      "file": "missions/santaera.json",
+      "order": 6
+    },
+    {
+      "id": "ce_un_passiu",
+      "file": "missions/ce_un_passiu.json",
+      "order": 7
+    }
+  ]
+}
