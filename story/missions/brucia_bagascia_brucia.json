@@ -1,0 +1,42 @@
+{
+    "id":  "brucia_bagascia_brucia",
+    "chapter_id":  "chapter_01",
+    "order":  3,
+    "title":  "Brucia, bagascia, brucia",
+    "summary":  "A Serradifalco qualcuno ha trasformato il paese in una faccenda privata. Peppe arriva con una soluzione semplice, sproporzionata e destinata a lasciare conseguenze.",
+    "note":  "Raggiungi il punto indicato e porta a termine la resa dei conti.",
+    "available_at_start":  false,
+    "prerequisites":  {
+                          "mission_completed":  "porco_di_sandrine"
+                      },
+    "gameplay_mission_id":  "",
+    "objectives":  [
+                       {
+                           "target":  1,
+                           "description":  "Fuggi con il veicolo",
+                           "id":  "escape_pandino",
+                           "event":  "vehicle_entered"
+                       }
+                   ],
+    "objective_mode":  "all",
+    "dialogue_file":  null,
+    "dialogue":  null,
+    "dialogue_trigger":  "start",
+    "events":  [
+
+               ],
+    "rewards":  [
+
+                ],
+    "previous_ids":  [
+
+                     ],
+    "completion_mode":  "objectives",
+    "call":  null,
+    "waypoint":  null,
+    "type":  "obiettivo",
+    "brief_objective":  "Fuggi con il veicolo",
+    "script":  "res://story/scripts/brucia_bagascia_brucia.gd",
+    "debug_launch":  true,
+    "block":  1
+}

@@ -1,0 +1,51 @@
+{
+  "id": "lisola_che_non_ce",
+  "chapter_id": "chapter_02",
+  "order": 0,
+  "title": "L'Isola che non c'è",
+  "summary": "Santaera conosce una via d’uscita che sulle mappe non compare. Per trovarlo bisogna seguire una pista fatta di voci, promesse e indicazioni deliberatamente sbagliate.",
+  "note": "Trova Santaera e fatti spiegare dove conduce la sua isola.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "buongiorno_zio"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Trova Santaera e la sua isola",
+      "id": "find_santaera",
+      "event": "waypoint_reached:lisola_che_non_ce"
+    },
+    {
+      "target": 3,
+      "description": "Fai parlare gli scout",
+      "id": "silence_scouts",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 200
+    },
+    {
+      "type": "flag",
+      "id": "lisola_che_non_ce_done",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Incontra Santaera",
+  "script": "res://story/scripts/lisola_che_non_ce.gd",
+  "debug_launch": true
+}

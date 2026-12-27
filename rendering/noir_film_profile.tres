@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="NoirFilmProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rendering/noir_film_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+intensity = 1.0
+contrast = 1.25
+saturation = 0.88
+vignette = 0.36
+warm_highlights = 0.08
+cool_shadows = 0.035
+chroma_px = 0.55
+halation = 1.0
+scanline_amount = 0.0
+flicker_amount = 0.006
+gate_amount = 0.0
+poster_amount = 0.28
+poster_steps = 12.0
+ink_amount = 0.35
+red_desat = 0.35
+crush_amount = 0.4
+highlight_gain = 0.25
+wet_amount = 0.65
+distort_amount = 0.5
+soften_amount = 0.3
+vhs_intensity = 0.85
+vhs_chroma = 3.0
+vhs_scanline = 0.0
+vhs_tracking = 0.0
+vhs_vignette = 0.28
+vhs_distort = 0.8
+dust_amount = 0.0
+scratch_amount = 0.0

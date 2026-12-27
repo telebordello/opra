@@ -1,0 +1,13 @@
+{
+  "events": [
+    { "id": "waypoint_reached:puliziari", "description": "Segnaposto del tutorial raggiunto: si prosegue la missione." },
+    { "id": "vehicle_entered", "description": "Il giocatore e' salito su un veicolo." },
+    { "id": "waypoint_reached:buonanotte_biscottino", "description": "Punto del sogno raggiunto: completa la missione." },
+    { "id": "waypoint_reached:porco_di_sandrine", "description": "Punto del Pandino raggiunto: completa la missione." },
+    { "id": "waypoint_reached:le_ragazze_vogliono_solo_divertirsi", "description": "Lotto del Bar Baglio raggiunto: completa la missione." },
+    { "id": "waypoint_reached:buongiorno_zio", "description": "Punto del vecchio debito raggiunto: completa la missione." },
+    { "id": "kill", "description": "Uccisione gameplay: avanza gli obiettivi di combattimento." },
+    { "id": "drink", "description": "Birra bevuta: avanza l'obiettivo del tutorial." }
+  ],
+  "description": "Catalogo degli eventi usati dal pacchetto missioni del Capitolo I."
+}

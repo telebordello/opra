@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>OPRA — Prototipo ago sfaso orizzontale (Anime.js)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#e8d5a8; --amber:#ffb000; --sodium:#ffd23e; --red:#ff2a1a;
+    --ink:#14120a;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    font-family:"Bebas Neue", Impact, Arial, sans-serif; color:var(--cream);
+    background:
+      radial-gradient(120% 90% at 50% 110%, rgba(255,60,30,.16), transparent 55%),
+      linear-gradient(#150a18 0%, #24102a 42%, #33182e 64%, #22101c 82%, #120812 100%);
+  }
+  #dangerVeil{position:fixed; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(ellipse at center, transparent 42%, rgba(160,10,4,.55) 100%)}
+  .vignette{position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6) 100%)}
+  .grain{position:fixed; inset:-70px; pointer-events:none; opacity:.38; mix-blend-mode:overlay;
+    background-image:
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="240" height="240" filter="url(%23n)" opacity="0.6"/></svg>'),
+      radial-gradient(circle, rgba(0,0,0,.55) 1px, transparent 1.5px);
+    background-size:240px 240px, 5px 5px;
+    animation:grainJump .16s steps(2) infinite}
+  @keyframes grainJump{
+    0%{transform:translate(0,0)} 25%{transform:translate(-30px,16px)}
+    50%{transform:translate(20px,-24px)} 75%{transform:translate(-14px,-18px)}
+    100%{transform:translate(0,0)}}
+  .ground{position:fixed;left:0;right:0;bottom:0;height:16vh;
+    background:linear-gradient(to top, rgba(5,2,8,.85), transparent); pointer-events:none}
+
+  /* ---------- Barra orizzontale con ago (centro) ---------- */
+  #scene{position:absolute; left:0; right:0; top:34%; margin:0 auto;
+    width:min(640px, 92vw)}
+  #sceneLabel{display:flex; justify-content:space-between; align-items:baseline;
+    font-size:24px; letter-spacing:.22em; color:rgba(232,213,168,.85); margin-bottom:10px}
+  #sceneLabel b{color:var(--sodium); font-size:34px; letter-spacing:.04em;
+    text-shadow:0 0 16px rgba(255,42,26,.55)}
+  #trackWrap{position:relative; height:64px}
+  #track{position:absolute; left:0; right:0; top:24px; height:16px; border-radius:9px;
+    border:1px solid rgba(232,213,168,.35); background:rgba(10,6,10,.65);
+    box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  #trackZones{position:absolute; left:1px; right:1px; top:25px; height:14px; border-radius:8px; overflow:hidden;
+    background:linear-gradient(90deg, #d8a017 0%, #d8a017 40%, #ff7a1a 40%, #ff7a1a 70%, #d81e0c 70%, #d81e0c 100%)}
+  .tick{position:absolute; top:14px; width:2px; height:36px; background:rgba(10,6,10,.8)}
+  .tick span{position:absolute; top:38px; left:50%; transform:translateX(-50%);
+    font-family:"Special Elite",monospace; font-size:12px; color:rgba(232,213,168,.85)}
+  #needle{position:absolute; top:0; left:0%; width:6px; height:64px; margin-left:-3px; pointer-events:none}
+  #needle .tip{position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent;
+    border-top:15px solid var(--amber); filter:drop-shadow(0 0 6px rgba(255,176,0,.6))}
+  #needle .bar{position:absolute; left:50%; top:13px; transform:translateX(-50%);
+    width:6px; height:38px; border-radius:3px; background:var(--amber);
+    box-shadow:0 0 12px rgba(255,176,0,.65)}
+  #needle .dot{position:absolute; left:50%; top:46px; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; background:var(--red);
+    border:2px solid var(--ink); box-shadow:0 0 10px rgba(255,42,26,.7)}
+
+  /* ---------- Controlli prototipo ---------- */
+  #controls{position:absolute; left:26px; bottom:26px; background:rgba(12,7,12,.78);
+    border:1px solid rgba(232,213,168,.25); border-radius:14px; padding:16px 18px; width:330px}
+  #controls h2{margin:0 0 4px; font-size:24px; letter-spacing:.08em; color:var(--red); font-weight:400}
+  #controls p{margin:0 0 12px; font-family:"Special Elite", monospace; font-size:12.5px; line-height:1.5; color:rgba(232,213,168,.8)}
+  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  button{cursor:pointer; font-family:inherit; font-size:17px; letter-spacing:.06em;
+    color:var(--ink); background:var(--amber); border:0; border-radius:9px; padding:9px 14px;
+    box-shadow:0 4px 0 #8a5c00; transition:transform .08s ease}
+  button:active{transform:translateY(3px); box-shadow:0 1px 0 #8a5c00}
+  button.ghost{background:transparent; color:var(--cream); border:1px solid rgba(232,213,168,.5); box-shadow:none}
+  button.ghost:active{transform:none}
+  #scrub{width:100%; margin-top:12px; accent-color:#ff7a1a}
+  #hint{position:absolute; top:18px; left:26px; font-family:"Special Elite", monospace; font-size:13px;
+    color:rgba(232,213,168,.75); background:rgba(12,7,12,.5); padding:8px 12px; border-radius:9px}
+  #lvlReadout{font-family:"Special Elite",monospace; font-size:12px; color:rgba(232,213,168,.75); margin-top:8px}
+  #err{color:#ff7a6e; font-family:"Special Elite",monospace; font-size:12px; margin-top:8px; display:none}
+</style>
+</head>
+<body>
+<div id="dangerVeil"></div>
+<div class="ground"></div>
+<div class="vignette"></div>
+<div class="grain" id="grain"></div>
+
+<div id="hint">PROTOTIPO AGO SFASO ORIZZONTALE — a ogni soglia (40 / 70 / 92) l'ago spazza tutta la barra avanti e indietro, poi si stabilizza sullo sfaso corrente.</div>
+
+<!-- Barra + ago -->
+<div id="scene">
+  <div id="sceneLabel"><span>SFASO</span><b id="pct">0%</b></div>
+  <div id="trackWrap">
+    <div id="track"></div>
+    <div id="trackZones"></div>
+    <div class="tick" style="left:40%"><span>40</span></div>
+    <div class="tick" style="left:70%"><span>70</span></div>
+    <div class="tick" style="left:92%"><span>92</span></div>
+    <div id="needle">
+      <div class="tip"></div>
+      <div class="bar"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Controlli -->
+<div id="controls">
+  <h2>SESSIONE</h2>
+  <p>Simula la salita dello sfaso: a ogni soglia l'ago spazza tutta la barra avanti e indietro impazzito, poi si stabilizza sullo sfaso corrente. Trascina anche lo slider a mano.</p>
+  <div class="row">
+    <button id="btnUp" type="button">Simula salita</button>
+    <button id="btnDown" type="button" class="ghost">Calo rapido</button>
+    <button id="btnReset" type="button" class="ghost">Reset</button>
+  </div>
+  <input id="scrub" type="range" min="0" max="100" value="0" step="0.5" aria-label="Valore sfaso">
+  <div id="lvlReadout">livello: 0</div>
+  <div id="err"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var THRESH = [40, 70, 92];
+  var REARM = 8; // punti percentuali, come l'isteresi in gioco (0.08)
+  var sfaso = 0, stage = 0, rampTl = null;
+  var sweep = null; // {start, dur} in secondi (performance.now()/1000)
+
+  var veilEl = document.getElementById('dangerVeil');
+  var grainEl = document.getElementById('grain');
+  var pctEl = document.getElementById('pct');
+  var scrubEl = document.getElementById('scrub');
+  var lvlEl = document.getElementById('lvlReadout');
+  var sceneEl = document.getElementById('scene');
+  var needleEl = document.getElementById('needle');
+  var trackEl = document.getElementById('track');
+  var errEl = document.getElementById('err');
+
+  if (typeof anime === 'undefined'){
+    errEl.style.display = 'block';
+    errEl.textContent = 'Anime.js non caricato (CDN non raggiungibile?).';
+    return;
+  }
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+  function levelOf(v){
+    if (v >= THRESH[2]) return 3;
+    if (v >= THRESH[1]) return 2;
+    if (v >= THRESH[0]) return 1;
+    return 0;
+  }
+
+  function render(){
+    lvlEl.textContent = 'livello: ' + levelOf(sfaso) + '  (sfaso ' + Math.round(sfaso) + '%)';
+    if (document.activeElement !== scrubEl) scrubEl.value = sfaso;
+  }
+
+  // ---- A ogni soglia: spazzata a tutta barra, poi assestamento ----
+  function needleSweep(lvl){
+    sweep = {start: performance.now() / 1000, dur: 1.7};
+    var amp = 3 + lvl * 2; // scuotimento della barra: 5 / 7 / 9 px
+    anime.remove(sceneEl);
+    anime({
+      targets: sceneEl,
+      translateX: [0, -amp, amp * .8, -amp * .5, amp * .25, 0],
+      duration: 220, easing: 'linear'
+    });
+    anime.remove(trackEl);
+    anime({
+      targets: trackEl,
+      boxShadow: ['0 10px 26px rgba(0,0,0,.5)', '0 0 26px rgba(255,42,26,.85)', '0 10px 26px rgba(0,0,0,.5)'],
+      duration: 420, easing: 'easeOutQuad'
+    });
+    anime.remove(needleEl);
+    anime({
+      targets: needleEl,
+      scaleY: [1, 1.22, 1],
+      duration: 200, easing: 'easeOutBack(2)'
+    });
+  }
+
+  function checkCrossings(){
+    var lvl = levelOf(sfaso);
+    if (lvl > stage){
+      stage = lvl;
+      needleSweep(lvl);
+    } else if (lvl < stage){
+      if (sfaso < THRESH[stage - 1] - REARM || stage === 0) stage = lvl;
+    }
+  }
+
+  // ---- Loop dell'ago: spazza tutta la barra, poi si stabilizza ----
+  function loop(){
+    var t = performance.now() / 1000;
+    var sweeping = sweep !== null && t < sweep.start + sweep.dur;
+    var disp;
+    if (sweeping){
+      // Spazzata a tutta barra (0↔100) che si assesta sul valore corrente:
+      // il blend verso lo sfaso cresce con k, a fine corsa l'ago è piantato lì.
+      var k = clamp((t - sweep.start) / sweep.dur, 0, 1);
+      var ph = k * Math.PI * 2 * 3.2; // ~3 oscillazioni complete
+      var sweepPos = 50 + 50 * Math.sin(ph);
+      var blend = Math.pow(k, 1.4);
+      disp = clamp(sweepPos + (sfaso - sweepPos) * blend + (Math.random() - 0.5) * (1 - k) * 5, 0, 100);
+    } else {
+      if (sweep !== null) sweep = null; // assestato: segue lo sfaso con lieve tremore
+      var amp2 = 0.6 + sfaso * 0.045;
+      var freq = 2.5 + sfaso * 0.05;
+      var jitter = Math.sin(t * freq) * amp2 + (Math.random() - 0.5) * (sfaso / 100 * 1.6);
+      disp = clamp(sfaso + jitter, -2, 102);
+    }
+    needleEl.style.left = disp.toFixed(2) + '%';
+    pctEl.textContent = Math.round(clamp(disp, 0, 100)) + '%';
+    var lvl = levelOf(sfaso);
+    veilEl.style.opacity = clamp(lvl * 0.16 + sfaso / 100 * 0.22 + (sweeping ? 0.22 : 0), 0, 1).toFixed(2);
+    grainEl.style.opacity = (0.3 + lvl * 0.13 + (sweeping ? 0.12 : 0)).toFixed(2);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function rampTo(target, dur){
+    if (rampTl) rampTl.pause();
+    var obj = {v: sfaso};
+    rampTl = anime({
+      targets: obj, v: target, duration: dur, easing: 'linear',
+      update: function(){ sfaso = obj.v; render(); checkCrossings(); }
+    });
+  }
+
+  document.getElementById('btnUp').addEventListener('click', function(){
+    if (sfaso < 5) stage = 0;
+    rampTo(100, 4600);
+  });
+  document.getElementById('btnDown').addEventListener('click', function(){ rampTo(4, 1300); });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if (rampTl) rampTl.pause();
+    sfaso = 0; stage = 0; sweep = null;
+    render();
+  });
+  scrubEl.addEventListener('input', function(){
+    if (rampTl) rampTl.pause();
+    sfaso = parseFloat(scrubEl.value);
+    render();
+    checkCrossings();
+  });
+
+  render();
+  setTimeout(function(){
+    if (sfaso < 5) stage = 0;
+    rampTo(100, 4600);
+  }, 600);
+})();
+</script>
+</body>
+</html>

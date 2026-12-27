@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://rendering/noir_film_fx_controller.gd" id="1_film"]
+[ext_resource type="Shader" path="res://rendering/shaders/noir_film_grade.gdshader" id="2_film"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_film"]
+shader = ExtResource("2_film")
+
+[node name="NoirFilmFX" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_film")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="FilmRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_film")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,60 @@
+{
+  "id": "porco_di_sandrine",
+  "chapter_id": "chapter_01",
+  "order": 2,
+  "title": "Porco Di, Sandrine",
+  "summary": "Una turista belga è sparita. La radio dell'auto ne ha parlato mentre tornavi a casa. Se c'è un posto dove ricostruire la sua scomparsa, è il computer del tuo garage.",
+  "note": "Raggiungi il garage, apri la serranda, accendi il computer e individua i profili compatibili con Sandrine.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "non_ti_ho_detto_niente"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "id": "reach_garage",
+      "event": "waypoint_reached:porco_di_sandrine",
+      "target": 1,
+      "description": "Raggiungi il garage di Peppe"
+    },
+    {
+      "id": "open_garage",
+      "event": "garage_opened",
+      "target": 1,
+      "description": "Apri la serranda del garage"
+    },
+    {
+      "id": "use_computer",
+      "event": "computer_used",
+      "target": 1,
+      "description": "Usa il computer del garage"
+    },
+    {
+      "id": "find_sandrine",
+      "event": "sandrine_identified",
+      "target": 1,
+      "description": "Individua i profili compatibili con Sandrine"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "manual",
+  "events": [],
+  "rewards": [
+    {
+      "type": "flag",
+      "id": "sandrine_case_open",
+      "amount": 1
+    }
+  ],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "type": "obiettivo",
+  "brief_objective": "Indaga su Sandrine al computer",
+  "description": "Il garage, il terminale e i profili della turista scomparsa.",
+  "script": "res://story/scripts/porco_di_sandrine.gd",
+  "debug_launch": true,
+  "block": 1
+}

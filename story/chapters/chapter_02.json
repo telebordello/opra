@@ -1,0 +1,42 @@
+{
+  "id": "chapter_02",
+  "title": "Capitolo II — Le cose si mettono male",
+  "order": 2,
+  "missions": [
+    {
+      "id": "lisola_che_non_ce",
+      "file": "missions/lisola_che_non_ce.json",
+      "order": 0
+    },
+    {
+      "id": "sottosopra",
+      "file": "missions/sottosopra.json",
+      "order": 1
+    },
+    {
+      "id": "paterno_incident",
+      "file": "missions/paterno_incident.json",
+      "order": 2
+    },
+    {
+      "id": "macari_di_forratu_cca",
+      "file": "missions/macari_di_forratu_cca.json",
+      "order": 3
+    },
+    {
+      "id": "sono_pazzo_di_te",
+      "file": "missions/sono_pazzo_di_te.json",
+      "order": 4
+    },
+    {
+      "id": "habemus_papam",
+      "file": "missions/habemus_papam.json",
+      "order": 5
+    },
+    {
+      "id": "lo_sbaratto",
+      "file": "missions/lo_sbaratto.json",
+      "order": 6
+    }
+  ]
+}

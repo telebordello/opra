@@ -1,0 +1,46 @@
+{
+  "objective_mode": "all",
+  "id": "allarme_bomba_processo",
+  "dialogue_trigger": "start",
+  "completion_mode": "objectives",
+  "type": "obiettivo",
+  "title": "Allarme bomba al processo",
+  "description": "",
+  "brief_objective": "Raggiungi il punto indicato",
+  "debug_launch": true,
+  "dialogue": null,
+  "chapter_id": "secondarie",
+  "order": 1,
+  "previous_ids": [],
+  "prerequisites": null,
+  "objectives": [
+    {
+      "target": 1,
+      "description": "Raggiungi il punto indicato",
+      "id": "reach_courthouse",
+      "event": "waypoint_reached:allarme_bomba_processo"
+    },
+    {
+      "target": 4,
+      "description": "Neutralizza le guardie",
+      "id": "clear_guards",
+      "event": "kill"
+    }
+  ],
+  "script": "res://story/scripts/allarme_bomba_processo.gd",
+  "available_at_start": true,
+  "events": [],
+  "rewards": [
+    {
+      "type": "money",
+      "amount": 180
+    },
+    {
+      "type": "flag",
+      "id": "allarme_bomba_processo_done",
+      "amount": 1
+    }
+  ],
+  "summary": "Allarme bomba al processo: il tribunale e' gia' circondato.",
+  "note": "Allarme bomba al processo: il tribunale e' gia' circondato."
+}

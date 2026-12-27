@@ -1,0 +1,36 @@
+{
+  "id": "camora_no_ghiuva",
+  "chapter_id": "chapter_01",
+  "order": 6,
+  "title": "Camora no, Giuvà",
+  "summary": "Il Comune mette a gara un appalto che tutti considerano già assegnato. Peppe decide di partecipare, scoprendo che la burocrazia può essere più pericolosa di una strada piena di nemici.",
+  "note": "Entra nella gara d’appalto e conquista il contratto del Comune.",
+  "available_at_start": false,
+  "prerequisites": {
+    "mission_completed": "le_ragazze_vogliono_solo_divertirsi"
+  },
+  "gameplay_mission_id": "",
+  "objectives": [
+    {
+      "target": 6,
+      "description": "Vinci la gara d'appalto del comune",
+      "id": "win_tender",
+      "event": "kill"
+    }
+  ],
+  "objective_mode": "all",
+  "dialogue_file": null,
+  "dialogue": null,
+  "dialogue_trigger": "start",
+  "events": [],
+  "rewards": [],
+  "previous_ids": [],
+  "completion_mode": "objectives",
+  "call": null,
+  "waypoint": null,
+  "type": "obiettivo",
+  "brief_objective": "Vinci la gara d'appalto del comune",
+  "script": "res://story/scripts/camora_no_ghiuva.gd",
+  "debug_launch": true,
+  "block": 2
+}

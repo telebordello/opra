@@ -1,0 +1,74 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="L'OPRA"
+run/main_scene="res://scenes/menus/boot_terminal.tscn"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.8", "Forward Plus")
+run/max_fps=60
+boot_splash/bg_color=Color(0.0980392, 0.0980392, 0.109804, 1)
+boot_splash/image="res://assets/images/splash.png"
+config/icon="res://assets/images/icon.svg"
+
+[autoload]
+
+GameSettings="*res://scripts/autoload/game_settings.gd"
+StoryManager="*res://scripts/story/story_manager.gd"
+SaveSystem="*res://scripts/save/save_system.gd"
+PlayerStats="*res://scripts/autoload/player_stats.gd"
+SceneTransition="*res://scripts/autoload/scene_transition.gd"
+AudioDirector="*res://scripts/audio/audio_director.gd"
+GameRadio="*res://scripts/audio/radio_player.gd"
+TTS="*res://scripts/audio/tts_client.gd"
+Inventory="*res://scripts/inventory/inventory.gd"
+WeaponManager="*res://scripts/core/weapon_manager.gd"
+UIFeedback="*res://rendering/ui/noir_notifications.gd"
+NoirFilmFX="*res://rendering/noir_film_fx.tscn"
+Party="*res://scripts/party/party_manager.gd"
+Tutorial="*res://scripts/tutorial/tutorial_manager.gd"
+AudioEnv="*res://scripts/audio/audio_environment_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[filesystem]
+
+import/blender/enabled=false
+
+[gui]
+
+theme/custom="res://assets/ui/game_theme.tres"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/testi.it.translation", "res://locale/testi.scn.translation")
+locale/fallback="it"
+
+[physics]
+
+common/physics_ticks_per_second=120
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+lights_and_shadows/multi_bounce_occlusion/enabled=true
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=1
+environment/ssao/quality=1
+lights_and_shadows/positional_shadow/atlas_size=2048
