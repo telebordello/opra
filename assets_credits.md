@@ -36,3 +36,43 @@ e **non usarli per addestrare/valutare modelli AI/ML**.
   Credito **obbligatorio** da riportare nei crediti di gioco:
 
   > PSX Firearms Free by heyheythere - https://heyheythere.itch.io/psx-firearms - CC BY 4.0
+
+## San Cataldo
+
+La scansione, la Fiat Punto 75, i suoni del veicolo e lo script di guida originale provengono dai file forniti per il progetto.
+
+Materiali 2K di Poly Haven in licenza CC0 con colore, rugosità e normali
+
+- [Asphalt 02](https://polyhaven.com/a/asphalt_02)
+- [Plastered Wall 02](https://polyhaven.com/a/plastered_wall_02)
+- [Cobblestone Pavement](https://polyhaven.com/a/cobblestone_pavement)
+
+Le altre utilitarie sono interpretazioni stilizzate realizzate per il gioco. Riferimenti visivi Fiat per [Panda](https://www.media.stellantis.com/it-it/fiat/press/nuova-panda) e [Punto](https://www.media.stellantis.com/it-it/fiat/press/nuova-fiat-punto).
+
+Materiali aggiuntivi 2K di Poly Haven in licenza CC0 per i settori della città e le campagne
+
+- [Grass Path 2](https://polyhaven.com/a/grass_path_2)
+- [Brown Mud 03](https://polyhaven.com/a/brown_mud_03)
+- [Roof Tiles 14](https://polyhaven.com/a/roof_tiles_14)
+
+## Registrazioni ambientali
+
+- [Old Fiat Panda Door Open and Close](https://freesound.org/people/fabio.marchionni/sounds/610975/) di Fabio Marchionni, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Gli estratti apertura.wav e portiera.wav derivano dall'anteprima HQ, con taglio, conversione mono, dissolvenze e regolazione del livello.
+- [Registrazione di TheGreenEyedGhost](https://freesound.org/people/TheGreenEyedGhost/sounds/707777/) su Freesound, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Il campione coddi.wav è un estratto dell'anteprima HQ convertito in mono con livello e dissolvenze regolati.
+- Motori, clacson e avviamento provengono dal pacchetto della Punto 75 fornito con il progetto. Le altre vetture condividono i campioni motore interni.
+
+## Dettagli 2K di San Cataldo
+
+Materiali di Poly Haven in licenza CC0 applicati a persiane, arredi, superfici in cemento e vegetazione.
+
+- [Weathered Planks](https://polyhaven.com/a/weathered_planks)
+- [Concrete Wall 004](https://polyhaven.com/a/concrete_wall_004)
+- [Leaves Forest Ground](https://polyhaven.com/a/leaves_forest_ground)
+
+## Cielo, strade e facciate
+
+Risorse Poly Haven in licenza CC0 usate per i nuovi materiali e il cielo dinamico.
+
+- [Qwantani Noon (Pure Sky)](https://polyhaven.com/a/qwantani_noon_puresky) in HDR 4096 × 2048
+- [Aerial Asphalt 01](https://polyhaven.com/a/aerial_asphalt_01) in 2K
+- [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall) in 2K

@@ -477,11 +477,9 @@ func _build_tools() -> void:
 	p.add_child(_section_label("— SPOSTAMENTI · TELETRASPORTO —", 22, NoirTokens.BIANCO))
 	for entry: Dictionary in PhoneData.TELEPORTS:
 		p.add_child(_menu_btn("▸  " + str(entry["label"]), _request_teleport.bind(str(entry["key"]))))
-	# Mappe: resta solo la scena principale (main.tscn). Le vecchie voci
-	# (Sanatorio/città/test/stadio) puntano tutte alla scena principale:
-	# essendo la stessa scena corrente, il telefono la ricarica (reset).
 	p.add_child(_section_label("— MAPPE —", 22, NoirTokens.BIANCO))
-	p.add_child(_menu_btn("▸  MAPPA PRINCIPALE: ENTRA / RESET", func(): scene_requested.emit(GamePaths.SCENE_MAIN)))
+	p.add_child(_menu_btn("▸  TORNA ALLA CITTÀ", func(): scene_requested.emit(GamePaths.SCENE_MAIN)))
+	p.add_child(_menu_btn("▸  MAPPA DI PROVA / RESET", func(): scene_requested.emit(GamePaths.SCENE_TEST_MAP)))
 
 
 # Pagina dedicata al debug delle missioni: tutto cio' che prima era mischiato

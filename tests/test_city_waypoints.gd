@@ -28,6 +28,31 @@ func _run_all() -> void:
 	for i in 10:
 		await get_tree().physics_frame
 	_check(world.is_in_group("game_world"), "mondo nel gruppo game_world")
+	var city := world.get_node_or_null("GameMap") as GameMap
+	_check(city != null and city.city_root != null and city.collider_count > 0, "città e collisioni presenti")
+	var hero := world.get_node("Player") as Player
+	if city != null:
+		_check(hero.global_position.distance_to(city.get_spawn_point()) < 1.0, "partenza sulla strada")
+		_check(world.call("_is_walkable_city_point", hero.global_position), "il giocatore non blocca il proprio salvataggio")
+		_check(not city.is_inside(Vector3(GameMap.HALF, 0, 0)), "limite della città")
+		_check(city.collider_count == 257, "tutti i settori fisici")
+		_check(city.city_root.has_node("Centro"), "monumenti del centro")
+		_check(MapAtlas.using_atlas(hero.minimap.mat), "ortofoto San Cataldo sul radar")
+		var low := city.surface(Vector3(420,0,-300))
+		var high := city.surface(Vector3(-240,0,180))
+		_check(low.is_finite() and high.is_finite() and absf(low.y - high.y) > 5.0, "dislivelli e collisioni a distanza")
+		_check(city.surface(hero.global_position).distance_to(hero.global_position) < 0.35, "giocatore a terra")
+	var panda := world.get_node("PandaController")
+	_check(panda.get("body") != null and panda.get("model") != null, "Pandino presente nella città")
+	_check(get_tree().get_nodes_in_group("drivable_vehicle").size() >= 3, "tre auto nella città")
+	var key := InputEventAction.new()
+	key.action = "map"
+	key.pressed = true
+	get_viewport().push_input(key)
+	_check(hero.map_ui.is_open and get_tree().paused and not hero.minimap.visible, "apertura mappa e pausa")
+	get_viewport().push_input(key)
+	_check(not hero.map_ui.is_open and not get_tree().paused and hero.minimap.visible, "chiusura mappa e ripresa")
+	hero.map_ui.close()
 	var bounds: Rect2 = world.call("get_waypoint_bounds")
 	_check(bounds.size.x > 100.0 and bounds.size.y > 100.0, "bounds ampi (%.1f x %.1f)" % [bounds.size.x, bounds.size.y])
 	var points: Array = world.call("get_waypoint_floor_points")

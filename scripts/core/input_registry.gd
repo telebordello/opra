@@ -137,7 +137,7 @@ static func binding_label(action: String) -> String:
 			var k := ev as InputEventKey
 			var code := k.keycode
 			if k.physical_keycode != 0:
-				code = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
+				code = k.physical_keycode if DisplayServer.get_name() == "headless" else DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
 			return OS.get_keycode_string(code)
 		if ev is InputEventMouseButton:
 			match (ev as InputEventMouseButton).button_index:

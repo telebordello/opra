@@ -136,8 +136,8 @@ func _place_postazioni() -> void:
 		npc.profile = load("res://resources/npc_profiles/%s.tres" % str(spec[0])) as NpcProfile
 		var pos: Vector3 = spec[1]
 		npc.rotation.y = atan2(pos.x - SPAWN.x, pos.z - SPAWN.z)
+		npc.position = pos
 		add_child(npc)
-		npc.global_position = pos
 	_pad(Color(0.14, 0.28, 0.24), Vector3(7.0, 0.02, 0.0))
 	_sign("NPC — PARLA CON F", Vector3(7.0, 2.6, 0.0))
 
@@ -169,16 +169,9 @@ func _place_postazioni() -> void:
 	# --- Spawn e portale di uscita (sud).
 	_sign("SPAWN", Vector3(0.0, 2.6, 14.0))
 	var portal := TestMapPortal.new()
+	portal.label_text = "USCITA — CITTÀ"
 	portal.position = Vector3(0.0, 0.0, 17.0)
 	add_child(portal)
-	# --- Portale verso lo stadio (stessa classe, destinazione configurabile).
-	var stadium_portal := TestMapPortal.new()
-	stadium_portal.target_scene = GamePaths.SCENE_STADIUM
-	stadium_portal.label_text = "STADIO SAN CATALDO"
-	stadium_portal.portal_color = NoirTokens.SIGNAL_AMBER
-	stadium_portal.position = Vector3(-6.0, 0.0, 17.0)
-	add_child(stadium_portal)
-	_sign("STADIO", Vector3(-6.0, 2.6, 17.0))
 
 
 func _spawn_enemy_at(pos: Vector3) -> void:

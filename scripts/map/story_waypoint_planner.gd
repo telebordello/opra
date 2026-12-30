@@ -30,6 +30,8 @@ static func random_map_point(tree: SceneTree, rng: RandomNumberGenerator, margin
 # Logga un warning con posizione originale e corretta quando interviene.
 static func snap_to_playable_floor(tree: SceneTree, point: Vector3) -> Vector3:
 	var world := tree.get_first_node_in_group("game_world")
+	if tree.has_group("game_map") and world != null and world.has_method("snap_waypoint_to_floor"):
+		return world.call("snap_waypoint_to_floor", point)
 	if world != null and world.has_method("get_waypoint_bounds") and world.has_method("get_waypoint_floor_points"):
 		var bounds: Rect2 = world.call("get_waypoint_bounds")
 		var floors: Array = world.call("get_waypoint_floor_points")

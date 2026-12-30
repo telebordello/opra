@@ -456,7 +456,8 @@ func _sanitize_game_state(value: Variant) -> Dictionary:
 	if player_value is Dictionary:
 		var pd: Dictionary = player_value
 		if not _valid_vector(pd.get("position", []), 5000.0, 200.0):
-			pd["position"] = [-24.8, 0.13, 20.3]
+			var spawn := GameMap.SPAWN_LOCAL
+			pd["position"] = [spawn.x, spawn.y, spawn.z]
 		if not _valid_vector(pd.get("velocity", []), 500.0, 500.0):
 			pd["velocity"] = [0.0, 0.0, 0.0]
 		out["player"] = pd

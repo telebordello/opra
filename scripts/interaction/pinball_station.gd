@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _build_cabinet() -> void:
-	var packed := load("res://assets/models/arcade/arcade-machine.glb") as PackedScene
+	var packed := load(CABINET_MODEL) as PackedScene if ResourceLoader.exists(CABINET_MODEL) else null
 	if packed != null:
 		var inst := packed.instantiate() as Node3D
 		add_child(inst)
@@ -36,6 +36,9 @@ func _build_cabinet() -> void:
 			var k := TARGET_HEIGHT / box.size.y
 			inst.scale = inst.scale * k
 			inst.position += Vector3(0.0, -box.position.y * k, 0.0)
+	else:
+		Blockout.box(self, Vector3(0, 0.6, 0), Vector3(0.9, 1.2, 0.75), Blockout.mat(Color("503243")), false)
+		Blockout.box(self, Vector3(0, 1.5, 0.2), Vector3(0.85, 0.65, 0.25), Blockout.mat(Color("366369")), false)
 	var sign := Label3D.new()
 	sign.text = "FLIPPER"
 	sign.font = NoirTokens.font(&"head")

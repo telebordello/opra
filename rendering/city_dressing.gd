@@ -18,6 +18,8 @@ var _last_lamp_factor := -1.0
 var _shadow_timer := 0.0
 var _pool_timer := 0.0
 var _lamp_heads: Array = []
+var _terrain: GameMap
+var _lamp_cell := Vector2.INF
 var _lamp_factor := 0.0
 var _wet_mats: Array = []
 var _traffic_heads: Array = []   # [meshes[3], mats[3], offset_fase]
@@ -33,10 +35,14 @@ func apply_city(map_node: Node, parent: Node) -> void:
 	if city_root == null:
 		push_warning("NoirRender: city_root assente, materiali città invariati.")
 		return
-	_apply_wet_asphalt(city_root)
-	_build_lamp_rig(map_node, city_root, parent)
-	_build_traffic(map_node, city_root, parent)
-	_build_steam(map_node, parent)
+	if map_node is GameMap:
+		_terrain = map_node
+		_build_lamp_rig(map_node, city_root, parent)
+	else:
+		_apply_wet_asphalt(city_root)
+		_build_lamp_rig(map_node, city_root, parent)
+		_build_traffic(map_node, city_root, parent)
+		_build_steam(map_node, parent)
 
 
 func update(delta: float, player: Node3D, lamp_factor: float) -> void:
@@ -126,7 +132,7 @@ func _build_lamp_rig(map_node: Node, city_root: Node3D, parent: Node) -> void:
 			continue
 		seen[key] = true
 		_lamp_heads.append([head, box.size.y * scale_y])
-	if _lamp_heads.is_empty():
+	if _lamp_heads.is_empty() and _terrain == null:
 		print("NoirRender: nessun lampione trovato nella città.")
 		return
 	var rig := Node3D.new()
@@ -163,18 +169,32 @@ func _build_lamp_rig(map_node: Node, city_root: Node3D, parent: Node) -> void:
 		rig.add_child(cone)
 		cone.visible = false
 		_lamp_cones.append(cone)
-	print("NoirRender: pool lampioni %d luci su %d lampioni città." % [POOL_LAMPS, _lamp_heads.size()])
+	print("NoirRender: %d luci mobili sul terreno." % POOL_LAMPS)
 	_last_lamp_factor = -1.0
 	_update_lamp_intensity()
 
 
 # Riposiziona il pool sui lampioni più vicini al giocatore (chiamato a timer).
 func _refresh_lamp_pool(player: Node3D) -> void:
-	if _lamp_heads.is_empty() or _lamp_spots.is_empty():
+	if _lamp_spots.is_empty():
 		return
 	if player == null or not is_instance_valid(player):
 		return
 	var origin := player.global_position
+	# Come nella passeggiata originale, una griglia di 30 metri segue il rilievo.
+	if is_instance_valid(_terrain):
+		var spacing := 30.0 * GameMap.CITY_SCALE
+		var cell := Vector2(origin.x, origin.z).snapped(Vector2.ONE * spacing)
+		if cell == _lamp_cell:
+			return
+		_lamp_cell = cell
+		_lamp_heads.clear()
+		for x in range(-4, 5):
+			for z in range(-4, 5):
+				var ground := _terrain.surface(Vector3(cell.x + x * spacing, 0, cell.y + z * spacing))
+				if ground.is_finite():
+					var height := 7.0 * GameMap.CITY_SCALE
+					_lamp_heads.append([ground + Vector3.UP * height, height])
 	var ranked: Array = []
 	for i in range(_lamp_heads.size()):
 		ranked.append([(_lamp_heads[i][0] as Vector3).distance_squared_to(origin), i])

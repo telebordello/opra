@@ -20,8 +20,8 @@ const SKY_SHADER := preload("res://rendering/shaders/noir_sky.gdshader")
 # giorno grigio-caldo spento, tramonto ambra eroico, notte prugna leggibile.
 const STOPS := [
 	[0.0,    Color(0.38, 0.30, 0.28), Color(0.62, 0.42, 0.28), Color(0.12, 0.10, 0.12), Color(0.90, 0.62, 0.32), 0.55, 0.62, Color(0.52, 0.40, 0.34)],
-	[240.0,  Color(0.55, 0.48, 0.42), Color(0.58, 0.44, 0.32), Color(0.16, 0.15, 0.16), Color(0.92, 0.68, 0.38), 1.15, 0.78, Color(0.55, 0.47, 0.40)],
-	[660.0,  Color(0.55, 0.48, 0.42), Color(0.58, 0.44, 0.32), Color(0.16, 0.15, 0.16), Color(0.92, 0.68, 0.38), 1.15, 0.78, Color(0.55, 0.47, 0.40)],
+	[240.0,  Color(0.23, 0.53, 0.84), Color(0.76, 0.85, 0.93), Color(0.26, 0.25, 0.23), Color(1.0, 0.95, 0.86), 1.05, 0.82, Color(0.66, 0.77, 0.88)],
+	[660.0,  Color(0.23, 0.53, 0.84), Color(0.76, 0.85, 0.93), Color(0.26, 0.25, 0.23), Color(1.0, 0.95, 0.86), 1.05, 0.82, Color(0.66, 0.77, 0.88)],
 	[1080.0, Color(0.42, 0.22, 0.24), Color(0.95, 0.50, 0.21), Color(0.11, 0.09, 0.11), Color(0.95, 0.55, 0.22), 1.25, 0.66, Color(0.66, 0.40, 0.26)],
 	[1240.0, Color(0.30, 0.16, 0.24), Color(0.62, 0.30, 0.28), Color(0.09, 0.07, 0.10), Color(0.90, 0.48, 0.24), 0.55, 0.52, Color(0.55, 0.32, 0.30)],
 	[1320.0, Color(0.16, 0.12, 0.22), Color(0.30, 0.20, 0.30), Color(0.06, 0.05, 0.08), Color(0.65, 0.55, 0.70), 0.0, 0.44, Color(0.30, 0.24, 0.34)],
@@ -54,7 +54,7 @@ var _rain_amount := 0.0
 var debug_rain_enabled := true
 var debug_rain_scale := 1.0
 var debug_red_desat := 0.35
-var debug_exposure_day := 0.92
+var debug_exposure_day := 0.82
 var debug_exposure_night := 1.18
 var debug_exposure_speed := 0.02
 var _exposure_cur := 1.0
@@ -84,7 +84,7 @@ func _ready() -> void:
 	if sun != null:
 		sun.light_specular = 0.25
 		sun.light_angular_distance = 0.8
-		sun.shadow_blur = 1.6
+		sun.shadow_blur = 1.05
 		sun.directional_shadow_max_distance = 120.0
 		sun.directional_shadow_blend_splits = true
 	post = get_tree().root.get_node_or_null("NoirFilmFX")
@@ -118,6 +118,7 @@ func _setup_sky() -> void:
 		env.sky = Sky.new()
 	sky_material = ShaderMaterial.new()
 	sky_material.shader = SKY_SHADER
+	sky_material.set_shader_parameter("panorama",preload("res://san_cataldo/hd/qwantani_noon_puresky_4k.hdr"))
 	env.sky.sky_material = sky_material
 	env.background_mode = Environment.BG_SKY
 	# INCREMENTAL: REALTIME ricalcolerebbe la radiance ogni frame (crash VRAM su D3D12).
@@ -142,12 +143,12 @@ func apply_settings() -> void:
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG   # riflessi ambientali globali (bagnato universale)
 	env.glow_enabled = GameSettings.glow
 	env.glow_hdr_threshold = 1.1
-	env.glow_intensity = 0.55
+	env.glow_intensity = 0.28
 	env.glow_strength = 1.0
-	env.glow_bloom = 0.08
+	env.glow_bloom = 0.015
 	env.ssao_enabled = GameSettings.ssao
 	env.ssao_intensity = 1.0
-	env.ssao_radius = 1.0
+	env.ssao_radius = 0.52
 	env.ssil_enabled = false
 	env.ssr_enabled = false
 	env.sdfgi_enabled = false
@@ -319,14 +320,15 @@ func apply(t: float) -> void:
 	sky_material.set_shader_parameter("cinematic", clampf(cinematic_amount * 1.35, 0.0, 1.0))
 
 	env.ambient_light_energy = amb_energy
+	env.ambient_light_color = Color(.85,.91,1.0).lerp(Color(.56,.62,.84),darkness)
 	# Fog unica: depth+height calda; volumetrica solo se da setting (Forward+).
 	env.fog_enabled = true   # fog sempre attiva (niente toggle)
 	env.fog_light_color = fog_color
 	env.fog_light_energy = 0.85
 	env.fog_sun_scatter = 0.25
-	env.fog_density = lerpf(0.006, 0.011, darkness) * (1.0 + golden * 0.3) * (1.0 + 0.12 * sin(clock * 0.22) * (1.0 if debug_fog_breath_enabled else 0.0))
+	env.fog_density = lerpf(0.0014, 0.006, darkness) * (1.0 + golden * 0.3) * (1.0 + 0.12 * sin(clock * 0.22) * (1.0 if debug_fog_breath_enabled else 0.0))
 	env.fog_height = 0.0
-	env.fog_height_density = 0.018
+	env.fog_height_density = 0.0
 
 
 	if sun != null:

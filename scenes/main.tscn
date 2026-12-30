@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemy.tscn" id="2_enemy"]
+[ext_resource type="Script" path="res://vehicles/punto/car.gd" id="punto75"]
+[ext_resource type="Script" path="res://scripts/world/mappa.gd" id="map"]
 [ext_resource type="Script" path="res://scripts/world/main.gd" id="5_main"]
 [ext_resource type="PackedScene" path="res://scenes/menus/pause_menu.tscn" id="6_pause"]
 [ext_resource type="Script" path="res://scripts/characters/npc.gd" id="7_npc"]
@@ -52,31 +54,34 @@ shadow_enabled = true
 directional_shadow_max_distance = 60.0
 directional_shadow_mode = 1
 
+[node name="GameMap" type="Node3D" parent="."]
+script = ExtResource("map")
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.13, 7.6)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.128, -0.10, 2.256)
 
 [node name="Enemies" type="Node3D" parent="."]
 [node name="Enemy1" parent="Enemies" instance=ExtResource("2_enemy")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.2, -5.5)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.752, 0.35, -15.792)
 
 [node name="Enemy2" parent="Enemies" instance=ExtResource("2_enemy")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -8.5, 0.2, -5.5)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -12.784, 0.43, 10.904)
 
 [node name="Enemy3" parent="Enemies" instance=ExtResource("2_enemy")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 5.2, 0.2, 5.5)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 13.16, 0.19, -11.28)
 
 [node name="Npc" type="Node3D" parent="."]
-transform = Transform3D(-0.819, 0, 0.573, 0, 1, 0, -0.573, 0, -0.819, -2.2, 0.13, 3.0)
+transform = Transform3D(-0.819, 0, 0.573, 0, 1, 0, -0.573, 0, -0.819, 1.128, -0.245, 4.136)
 script = ExtResource("7_npc")
 profile = ExtResource("11_eccentrico")
 
 [node name="NpcCurioso" type="Node3D" parent="."]
-transform = Transform3D(-0.444, 0, 0.896, 0, 1, 0, -0.896, 0, -0.444, 0.45, 0.13, 5.2)
+transform = Transform3D(-0.444, 0, 0.896, 0, 1, 0, -0.896, 0, -0.444, 3.76, -0.108, -3.008)
 script = ExtResource("7_npc")
 profile = ExtResource("9_curioso")
 
 [node name="NpcPauroso" type="Node3D" parent="."]
-transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, -0.3, 0.13, -2.2)
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 0.0, -0.03, -2.8)
 script = ExtResource("7_npc")
 profile = ExtResource("10_pauroso")
 
@@ -84,3 +89,7 @@ profile = ExtResource("10_pauroso")
 
 [node name="PandaController" type="Node3D" parent="."]
 script = ExtResource("8_panda")
+[node name="Punto75" type="CharacterBody3D" parent="."]
+position = Vector3(2.18, 0.03, 1.28)
+rotation = Vector3(0, -0.44, 0)
+script = ExtResource("punto75")

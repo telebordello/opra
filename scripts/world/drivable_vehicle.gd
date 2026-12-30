@@ -63,7 +63,10 @@ var _saved_collision_disabled := false
 var _saved_story_locked := false
 var _saved_camera_transform := Transform3D.IDENTITY
 
+var vehicle_audio := preload("res://scripts/world/vehicle_audio.gd").new()
+
 func _ready() -> void:
+	add_child(vehicle_audio)
 	add_to_group("drivable_vehicle")
 	await get_tree().process_frame
 	await get_tree().physics_frame
@@ -74,14 +77,24 @@ func _ready() -> void:
 
 # --- Costruzione -----------------------------------------------------------
 
+# Mantiene disponibili i veicoli di missione anche nel progetto senza GLB.
+func _simple_car() -> Node3D:
+	var root := Node3D.new()
+	var paint := Blockout.mat(Color("934637") if display_name == "PANDINO" else Color("37424b"), 0.4)
+	var glass := Blockout.mat(Color("19202a"), 0.25)
+	Blockout.box(root, Vector3(0, 0.22, 0), Vector3(1.13, 0.44, 2.85), paint, false)
+	Blockout.box(root, Vector3(0, 0.63, -0.22), Vector3(1.03, 0.38, 1.85), glass, false)
+	Blockout.box(root, Vector3(0, 0.84, -0.22), Vector3(1.08, 0.07, 1.92), paint, false)
+	for side in [-1, 1]:
+		Blockout.box(root, Vector3(side * 0.39, 0.3, 1.43), Vector3(0.25, 0.12, 0.04), Blockout.mat(Color("f6ce86")), false)
+		Blockout.box(root, Vector3(side * 0.39, 0.3, -1.43), Vector3(0.25, 0.12, 0.04), Blockout.mat(Color("aa2821")), false)
+	return root
+
+
 func _build() -> void:
 	car_scale = target_length / REFERENCE_LENGTH
 	if interaction_range <= 0.0:
 		interaction_range = maxf(3.4, 5.0 * car_scale)
-	if model_path.is_empty() or not ResourceLoader.exists(model_path):
-		push_warning("Veicolo '%s': modello mancante (%s)." % [display_name, model_path])
-		return
-
 	# 1. Corpo fisico con il controller MIT. Le ruote vanno create PRIMA di
 	#    add_child(body): Vehicle._ready() chiama initialize() e cerca i 4 raggi.
 	body = RigidBody3D.new()
@@ -109,14 +122,12 @@ func _build() -> void:
 	_exempt_enemies()
 
 	# 2. Modello visivo e collisione (il corpo e' gia' nel mondo: qualcosa e' successo).
-	var scene := load(model_path) as PackedScene
-	if scene == null:
-		push_warning("Veicolo '%s': impossibile caricare %s." % [display_name, model_path])
-		return
-	model = scene.instantiate() as Node3D
+	if not model_path.is_empty() and ResourceLoader.exists(model_path):
+		var scene := load(model_path) as PackedScene
+		if scene != null:
+			model = scene.instantiate() as Node3D
 	if model == null:
-		push_warning("Veicolo '%s': il modello non e' un Node3D." % display_name)
-		return
+		model = _simple_car()
 	model.name = "Model"
 	body.add_child(model)
 	_fit_model(model)
@@ -140,7 +151,7 @@ func _build() -> void:
 	# Parcheggio: il corpo resta congelato finche' il giocatore non sale, cosi'
 	# la fisica non può catapultare l'auto prima dell'uso. La scatola poggia
 	# esattamente sul terreno (il centro e' a meta' altezza).
-	body.position.y = _ground_position(spawn_position).y + box.size.y * 0.5 + 0.02
+	body.position.y = _ground_position(spawn_position).y
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO
 	body.freeze = true
@@ -380,7 +391,7 @@ func _build_speed_hud() -> void:
 func _add_prompt() -> void:
 	prompt = Label3D.new()
 	prompt.name = "InteractionPrompt"
-	prompt.text = "F  ·  ENTRA NEL " + display_name
+	prompt.text = InputRegistry.binding_label("interact") + "  ·  " + display_name
 	prompt.position = Vector3(0.0, 2.0 * car_scale, 0.0)
 	prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	prompt.no_depth_test = true
@@ -406,7 +417,7 @@ func _fit_model(root: Node3D) -> void:
 	root.scale = Vector3.ONE * model_scale
 	var center := local_bounds.get_center()
 	var offset := root.basis * Vector3(-center.x, -local_bounds.position.y, -center.z)
-	root.position = Vector3(offset.x, offset.y + 0.025, offset.z) * model_scale
+	root.position = offset + Vector3.UP * 0.025
 
 
 func _combined_local_mesh_bounds(root: Node3D) -> AABB:
@@ -469,7 +480,7 @@ func _tune_materials(root: Node, preserve_emission := false) -> void:
 				var source := mesh_node.get_active_material(surface)
 				if source is BaseMaterial3D:
 					var material := (source as BaseMaterial3D).duplicate() as BaseMaterial3D
-					material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+					material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 					if material is StandardMaterial3D:
 						var standard := material as StandardMaterial3D
 						if not preserve_emission:
@@ -497,13 +508,13 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("interact"):
 			exit_vehicle()
 		return
-	if player.phone_out or player.is_dead or player.story_movement_locked:
+	if player.phone_out or player.is_dead or player.story_movement_locked or player.current_vehicle != null:
 		if prompt != null:
 			prompt.visible = false
 		return
 	var distance := Vector2(player.global_position.x - body.global_position.x, player.global_position.z - body.global_position.z).length()
 	if prompt != null:
-		prompt.visible = distance <= interaction_range
+		prompt.visible = distance <= interaction_range and _is_nearest_vehicle()
 	if prompt != null and prompt.visible and Input.is_action_just_pressed("interact") and _is_nearest_vehicle():
 		enter_vehicle()
 
@@ -573,6 +584,7 @@ func enter_vehicle() -> bool:
 	# restare bloccate se il giocatore era già salito su un altro veicolo.
 	if is_instance_valid(StoryManager):
 		StoryManager.report_event("vehicle_entered")
+	vehicle_audio.start()
 	_on_enter()
 	entered.emit(self)
 	return true
@@ -582,6 +594,7 @@ func exit_vehicle() -> void:
 	if not inside or not is_instance_valid(player) or not is_instance_valid(body):
 		return
 	inside = false
+	vehicle_audio.stop()
 	if player.current_vehicle == self:
 		player.current_vehicle = null
 	player.story_movement_locked = _saved_story_locked
@@ -670,6 +683,7 @@ func _physics_process(delta: float) -> void:
 	if not inside or not is_instance_valid(player) or not is_instance_valid(body):
 		return
 	_update_inputs()
+	vehicle_audio.update_engine(float(body.get("motor_rpm")),delta)
 	var steer_value: float = float(body.get("steering_input"))
 	_steer_visual = lerpf(_steer_visual, steer_value, minf(1.0, 10.0 * delta))
 	if is_instance_valid(interior_steering):

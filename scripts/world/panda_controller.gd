@@ -3,15 +3,13 @@ extends "res://scripts/world/drivable_vehicle.gd"
 # Pandino: usa il controller veicoli universale e aggiunge solo cio' che e' specifico
 # di questa auto e della storia (Freddy Munnizza, notiziario, missione Sandrine).
 
-const PANDA_PATH := "res://assets/models/panda.glb"
+const PANDA_PATH := "res://vehicles/panda_169.glb"
 const MUNNIZZA_PATH := "res://assets/models/freddymunnizza.glb"
 const NEWS_VOICE := "res://assets/audio/su_evento/notiziario_sandrine.wav"
 const SANDRINE_NOTIFICATION := "res://assets/audio/su_evento/sandrine_notification.wav"
 const MISSION_ID := "porco_di_sandrine"
 const NEWS_DELAY := 2.0   # secondi tra l'ingresso nel Pandino e l'inizio del notiziario
-# Il protagonista e' molto piccolo (~0,7): una Panda reale (3,65 m) rispetto a lui e' lunga circa 1,5.
-# 1,8 lascia ancora spazio comodo al posto di guida; 2,25 = 1,8 +25% su richiesta.
-const PANDA_LENGTH := 2.25
+const PANDA_LENGTH := 3.54 * GameMap.CITY_SCALE
 const NEWS_FLAG := "panda_sandrine_news_seen"
 const NEWS_TEXT := "Ultime notizie: si sono diffuse immagini intime non consensuali attribuite a una turista belga scomparsa di recente. Le autorità invitano a non condividerle e chiedono di segnalare ogni informazione utile."
 
@@ -23,11 +21,11 @@ func _ready() -> void:
 	# Il modello dedicato del Pandino può mancare: senza modello il veicolo non
 	# verrebbe nemmeno costruito e la sequenza del notiziario resterebbe morta.
 	model_path = PANDA_PATH if ResourceLoader.exists(PANDA_PATH) else "res://assets/packs/suv/suv.glb"
-	if model_path != PANDA_PATH:
+	if model_path != PANDA_PATH and ResourceLoader.exists(model_path):
 		push_warning("Pandino: manca %s, uso il modello SUV." % PANDA_PATH)
 	target_length = PANDA_LENGTH
 	model_yaw = PI
-	spawn_position = Vector3(-27.0, 0.0, 25.5)
+	spawn_position = Vector3(4.512, 0.0, 1.504)
 	await super._ready()
 
 

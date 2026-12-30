@@ -61,11 +61,8 @@ func _build() -> void:
 		return
 	_built = true
 	# Appoggia il nodo sul pavimento vero sotto di se'.
-	var space := get_world_3d().direct_space_state
-	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0.0, 3.0, 0.0), global_position + Vector3(0.0, -4.0, 0.0))
-	var hit := space.intersect_ray(q)
-	if not hit.is_empty():
-		global_position.y = float(hit["position"].y)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	var dark := _mat(Color(0.13, 0.10, 0.16))
 	var metal := _mat(Color(0.42, 0.36, 0.50), 0.45, 0.6)
 	# --- Ventola a piantana ---
@@ -158,6 +155,19 @@ func _build() -> void:
 		texts = ["BENZINA", "OFFICINA"]
 	_make_sign(texts[0], Vector3(-4.2, 0.0, -0.6), Color("#D4C9E2"))
 	_make_sign(texts[1], Vector3(4.6, 0.0, -2.6), Color("#F044B8"))
+
+
+	var terrain := get_tree().get_first_node_in_group("game_map") as GameMap
+	if terrain != null:
+		for item in get_children():
+			if item is Node3D:
+				var pos := item.global_position as Vector3
+				var q := PhysicsRayQueryParameters3D.create(pos+Vector3.UP*1.4,pos-Vector3.UP*2,GameMap.TERRAIN_MASK)
+				var hit := get_world_3d().direct_space_state.intersect_ray(q)
+				if not hit.is_empty():
+					item.global_position.y = hit.position.y
+				else:
+					item.hide()
 
 
 func _make_sign(text: String, pos: Vector3, color: Color) -> void:

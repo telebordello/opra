@@ -248,7 +248,7 @@ func _fallback_spawn() -> Vector3:
 	var map := get_tree().get_first_node_in_group("game_map") as GameMap
 	if map != null:
 		return map.get_spawn_point()
-	return Vector3(-24.8, 0.13, 20.3)
+	return GameMap.SPAWN_LOCAL
 
 
 func restore_save_state(data: Dictionary) -> void:
@@ -449,7 +449,7 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 	# Rete di sicurezza: mai cadere nel vuoto (salvataggi vecchi o mappa assente).
-	if global_position.y < -10.0:
+	if global_position.y < (-65.0 if get_tree().has_group("game_map") else -10.0):
 		velocity = Vector3.ZERO
 		global_position = _fallback_spawn()
 	if story_movement_locked:
@@ -1148,6 +1148,8 @@ func _on_scene_requested(path: String) -> void:
 		return
 	if phone_out:
 		toggle_phone()
+	if path == GamePaths.SCENE_TEST_MAP and cur != null and cur.has_method("capture_save_state"):
+		StoryManager.pending_game_state = cur.call("capture_save_state")
 	SceneTransition.go(path, true)
 
 
@@ -1255,7 +1257,7 @@ func _setup_beer() -> void:
 	label_mesh.position = Vector3(0, 0, -0.042)
 	var label_mat := StandardMaterial3D.new()
 	label_mat.albedo_color = Color(0.83, 0.78, 0.70)
-	var tennent_tex := load("res://assets/images/props/tennents_label.png") as Texture2D
+	var tennent_tex := load("res://assets/images/props/tennents_label.png") as Texture2D if ResourceLoader.exists("res://assets/images/props/tennents_label.png") else null
 	if tennent_tex != null:
 		label_mat.albedo_texture = tennent_tex
 		label_mat.albedo_color = Color.WHITE
@@ -1368,7 +1370,7 @@ func _setup_cigarette() -> void:
 	pack.rotation_degrees = Vector3(0.0, -18.0, -8.0)
 	var pack_mat := StandardMaterial3D.new()
 	pack_mat.albedo_color = Color.WHITE
-	var pack_tex := load("res://assets/images/props/lucky_strike_pack.png") as Texture2D
+	var pack_tex := load("res://assets/images/props/lucky_strike_pack.png") as Texture2D if ResourceLoader.exists("res://assets/images/props/lucky_strike_pack.png") else null
 	if pack_tex != null:
 		pack_mat.albedo_texture = pack_tex
 	pack.material_override = pack_mat

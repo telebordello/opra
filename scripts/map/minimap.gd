@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 	fwd.y = 0.0
 	if fwd.length() < 0.01:
 		fwd = Vector3.FORWARD
-	cam.look_at_from_position(p + Vector3(0.0, 3.5, 0.0), p, fwd.normalized())
+	cam.look_at_from_position(p + Vector3.UP * (24.0 if _atlas_key == MapAtlas.TOWN else 3.5), p, fwd.normalized())
 	var f := fwd.normalized()
 	var r := f.cross(Vector3.UP)
 	mat.set_shader_parameter("pl_pos", Vector2(p.x, p.z))

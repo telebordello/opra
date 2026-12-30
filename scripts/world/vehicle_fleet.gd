@@ -5,33 +5,33 @@ extends Node3D
 # punto candidato. La prima posizione libera (senza muri addosso) viene usata.
 
 const VEHICLE_SCRIPT := preload("res://scripts/world/drivable_vehicle.gd")
-const SUV_MODEL := "res://assets/packs/suv/suv.glb"
+const PUNTO_LENGTH := 3.83 * GameMap.CITY_SCALE
 
 # target_length e' la lunghezza nel mondo: il protagonista e' alto ~0,64 m,
 # quindi un'auto di 1,9 m resta grande e credibile senza sembrare un giocattolo.
 const VEHICLES := [
 	{
-		"name": "SUV",
-		"model": SUV_MODEL,
-		"length": 1.9,
+		"name": "PUNTO II",
+		"model": "res://vehicles/punto_188.glb",
+		"length": PUNTO_LENGTH,
 		"yaw": 0.0,
 		"candidates": [
-			Vector3(-24.8, 0.0, 12.8),
-			Vector3(-25.5, 0.0, 10.5),
-			Vector3(-24.8, 0.0, 0.0),
-			Vector3(-24.8, 0.0, -29.5)
+			Vector3(7.52, 0.0, 4.888),
+			Vector3(10.0, 0.0, 2.0),
+			Vector3(1.0, 0.0, 9.0),
+			Vector3(5.0, 0.0, -17.0)
 		]
 	},
 	{
-		"name": "SUV NERO",
-		"model": SUV_MODEL,
-		"length": 1.9,
-		"yaw": PI * 0.5,
+		"name": "PUNTO II BLU",
+		"model": "res://vehicles/punto_188_blu.glb",
+		"length": PUNTO_LENGTH,
+		"yaw": -0.449,
 		"candidates": [
-			Vector3(-24.8, 0.0, 30.1),
-			Vector3(-10.0, 0.0, 30.1),
-			Vector3(0.0, 0.0, 30.1),
-			Vector3(-24.8, 0.0, -30.1)
+			Vector3(1.951, 0.0, -15.574),
+			Vector3(4.0, 0.0, -15.0),
+			Vector3(1.0, 0.0, -19.0),
+			Vector3(-3.0, 0.0, -11.0)
 		]
 	}
 ]
@@ -80,6 +80,9 @@ func _find_free_spot(candidates: Array, preferred_yaw: float) -> Dictionary:
 		if (hit["normal"] as Vector3).y < 0.85:
 			continue
 		var ground: Vector3 = hit["position"]
+		var city := get_tree().get_first_node_in_group("game_map") as GameMap
+		if city != null and not city.street(ground).is_finite():
+			continue
 		for yaw in [preferred_yaw, preferred_yaw + PI * 0.5, preferred_yaw + PI]:
 			if _is_clear(space, ground, float(yaw)):
 				return {"position": ground, "yaw": float(yaw)}
@@ -95,7 +98,7 @@ func _is_clear(space: PhysicsDirectSpaceState3D, ground: Vector3, yaw: float) ->
 	var params := PhysicsShapeQueryParameters3D.new()
 	params.shape = shape
 	var forward := -Basis(Vector3.UP, yaw).z
-	var center := ground + Vector3.UP * 0.75 + forward * 0.35
+	var center := ground + Vector3.UP * 0.88 + forward * 0.35
 	params.transform = Transform3D(Basis(Vector3.UP, yaw), center)
 	params.collision_mask = 1
 	return space.intersect_shape(params, 1).is_empty()

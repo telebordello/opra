@@ -12,5 +12,8 @@ mono_crash*/
 # (include modelli, audio, ZIP sorgente da 205 MB oltre il limite GitHub di 100 MB/file)
 /assets/
 
+# Cartella san_cataldo: NON caricata su GitHub, resta solo in locale
+/san_cataldo/
+
 # File temporanei dell'editor LimboAI in addons/limboai/bin (rigenerati a ogni avvio)
 /addons/limboai/bin/~*

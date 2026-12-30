@@ -53,7 +53,7 @@ func _ready() -> void:
 	add_child(preload("res://scripts/debug/debug_overlay.gd").new())
 	# Punto di partenza della citta' (GameMap pronto: e' un nodo della scena).
 	var game_map := get_tree().get_first_node_in_group("game_map") as GameMap
-	var spawn_point := game_map.get_spawn_point() if game_map != null else Vector3(-24.8, 0.13, 20.3)
+	var spawn_point := game_map.get_spawn_point() if game_map != null else GameMap.SPAWN_LOCAL
 	# Bed audio della citta' (T4.2): vento/citta' sintetico, sempre sotto.
 	var bed := AudioStreamPlayer3D.new()
 	bed.stream = AmbienceSynth.make_loop(&"city")
@@ -69,10 +69,9 @@ func _ready() -> void:
 	add_child(preload("res://scripts/world/world_heat.gd").new())
 	var piazza_amb: Node3D = preload("res://scripts/world/ambient_emitters.gd").new()
 	piazza_amb.name = "AmbientEmittersGas"
-	piazza_amb.position = Vector3(spawn_point.x, 0.0, spawn_point.z)
+	piazza_amb.position = Vector3(8.7, 0, -6.1)
+	piazza_amb.scale = Vector3.ONE * GameMap.CITY_SCALE
 	add_child(piazza_amb)
-	# Nessuna mappa aggiuntiva in scena: le vecchie mappe (citta', sanatorio,
-	# test, stadio, ospedale, catacombe) sono state rimosse.
 	# Parco veicoli guidabili (piazzole fisse in vehicle_fleet.gd, terreno via
 	# raycast): in interni PSX (meta indoor_psx su un'eventuale GameMap)
 	# niente auto dentro gli interni.
@@ -99,6 +98,8 @@ func _ready() -> void:
 	var saved_state := StoryManager.take_pending_game_state()
 	if not saved_state.is_empty():
 		restore_save_state(saved_state)
+	elif player != null:
+		player.global_position = spawn_point
 
 
 	# Il director collega la sequenza iniziale alla progressione narrativa.
@@ -204,6 +205,7 @@ func capture_save_state() -> Dictionary:
 	for key: Variant in PlayerStats.run.keys():
 		stats_run[str(key)] = PlayerStats.run[key]
 	return {
+		"map_id": "san_cataldo",
 		"player": player_state,
 		"elapsed": elapsed,
 		"spawn_timer": spawn_timer,
@@ -229,6 +231,9 @@ func restore_save_state(state: Dictionary) -> void:
 		var player_value: Variant = state.get("player", {})
 		if player_value is Dictionary:
 			player.restore_save_state(player_value)
+			if state.get("map_id", "") != "san_cataldo":
+				player.global_position = GameMap.SPAWN_LOCAL
+				player.velocity = Vector3.ZERO
 	elapsed = maxf(0.0, float(state.get("elapsed", 0.0)))
 	spawn_timer = maxf(0.0, float(state.get("spawn_timer", SPAWN_INTERVAL_START)))
 	spawning_stopped = false
@@ -263,7 +268,7 @@ func restore_save_state(state: Dictionary) -> void:
 			# Salvataggi della vecchia mappa: nemici fuori dalla citta' scartati.
 			var saved_pos := Vector3(float(position_value[0]), float(position_value[1]), float(position_value[2]))
 			var saved_map := get_tree().get_first_node_in_group("game_map") as GameMap
-			if saved_map != null and (not saved_map.is_inside(saved_pos) or saved_pos.y > 30.0 or saved_pos.y < -5.0 or not is_finite(saved_pos.x) or not is_finite(saved_pos.z)):
+			if saved_map != null and not saved_map.is_inside(saved_pos):
 				continue
 			var enemy := ENEMY_SCENE.instantiate() as Enemy
 			if enemy == null:
@@ -303,57 +308,28 @@ func _ground_scene_characters() -> void:
 	# Salvataggi della vecchia mappa (o posizioni impazzite): chi e' fuori dalla
 	# citta' torna al punto di partenza invece di cadere nel vuoto.
 	var map := get_tree().get_first_node_in_group("game_map") as GameMap
-	if is_instance_valid(player) and map != null:
-		var pp := player.global_position
-		var off_map := not map.is_inside(pp) or pp.y > 30.0 or pp.y < -5.0 or not is_finite(pp.x) or not is_finite(pp.z)
-		# Salvataggi della vecchia scena interna (Sanatorio): le coordinate sono
-		# piccole e cadono dentro la città, quindi i bounds da soli non bastano.
-		# Se il punto è occupato da un edificio si torna allo spawn.
-		if not off_map and not _is_walkable_city_point(pp):
-			off_map = true
-		if off_map:
+	if map == null:
+		return
+	if is_instance_valid(player):
+		var pos := player.global_position
+		var floor_pos := map.surface(pos) if map.is_inside(pos) else Vector3.INF
+		if not floor_pos.is_finite() or absf(pos.y - floor_pos.y) > 3.0:
 			player.velocity = Vector3.ZERO
 			player.global_position = map.get_spawn_point()
 			player.clear_waypoint()
-		elif player.has_waypoint and not _is_walkable_city_point(player.map_waypoint):
-			player.clear_waypoint()
-	var bodies: Array[Node3D] = []
-	if is_instance_valid(player):
-		bodies.append(player)
-	for node in enemies.get_children():
-		if node is Node3D:
-			bodies.append(node as Node3D)
-	for node in get_tree().get_nodes_in_group("npc"):
-		if node is Node3D:
-			bodies.append(node as Node3D)
-	var excluded: Array[RID] = []
-	for body in bodies:
-		if body is CollisionObject3D:
-			excluded.append((body as CollisionObject3D).get_rid())
-	var space := get_world_3d().direct_space_state
-	for body in bodies:
-		if not is_instance_valid(body):
+		elif pos.y < floor_pos.y:
+			player.global_position.y = floor_pos.y + 0.06
+		if player.has_waypoint:
+			player.set_waypoint(snap_waypoint_to_floor(player.map_waypoint))
+		map.focus_at(player.global_position)
+	for body in enemies.get_children() + get_tree().get_nodes_in_group("npc"):
+		if not body is Node3D or body.is_queued_for_deletion():
 			continue
-		var bp := body.global_position
-		var off_map := map != null and (not map.is_inside(bp) or bp.y > 30.0 or bp.y < -5.0 or not is_finite(bp.x) or not is_finite(bp.z))
-		if off_map:
-			if body is Enemy:
-				body.queue_free()
-				continue
-			# NPC o altri corpi rimasti fuori dalla citta': riportali allo spawn.
-			var sp := map.get_spawn_point() if map != null else Vector3(-24.8, 0.13, 20.3)
-			body.global_position = sp + Vector3(0.0, 0.3, 0.0)
-		var from := body.global_position + Vector3(0.0, 90.0, 0.0)
-		var query := PhysicsRayQueryParameters3D.create(from, from + Vector3(0.0, -280.0, 0.0))
-		query.exclude = excluded
-		var hit := space.intersect_ray(query)
-		if hit.is_empty():
-			if body is Enemy and map != null:
-				body.queue_free()
-			continue
-		var ground_y: float = hit["position"].y
-		if body.global_position.y < ground_y:
-			body.global_position.y = ground_y + 0.3
+		var ground := map.surface(body.global_position)
+		if ground.is_finite():
+			body.global_position = ground + Vector3.UP * (0.25 if body is Enemy else 0.01)
+		elif body is Enemy:
+			body.queue_free()
 
 
 func _on_night_fell() -> void:
@@ -523,6 +499,7 @@ func _find_enemy_spawn_position() -> Vector3:
 			Vector3(x, player.global_position.y + 90.0, z),
 			Vector3(x, player.global_position.y - 170.0, z)
 		)
+		query.collision_mask = GameMap.TERRAIN_MASK
 		query.exclude = excluded
 		var hit := space.intersect_ray(query)
 		if hit.is_empty():
@@ -531,9 +508,7 @@ func _find_enemy_spawn_position() -> Vector3:
 		if hit_normal.y < 0.88:
 			continue
 		var candidate: Vector3 = hit["position"]
-		# I raggi dall'alto colpiscono anche i tetti dei palazzi: spawn solo a terra.
-		# Il suolo della città è piatto a GROUND_Y, quindi ogni quota più alta è un tetto/oggetto.
-		if absf(candidate.y - GameMap.GROUND_Y) > 1.0:
+		if not map.street(candidate).is_finite():
 			continue
 		var crowded := false
 		for enemy_node: Node in enemies.get_children():
@@ -552,7 +527,7 @@ func _story_mission_active() -> bool:
 
 # --- Superficie per waypoint e prop delle missioni ---------------------------
 # Stesso contratto del Sanatorio: le missioni chiedono punti calpestabili veri
-# invece di inventare coordinate. La città ha un piano unico a GROUND_Y, quindi
+# invece di inventare coordinate. Sulla topografia di San Cataldo
 # si campiona una griglia e si scartano i punti occupati da edifici/auto.
 
 var _waypoint_points: Array[Vector3] = []
@@ -569,39 +544,32 @@ func get_waypoint_floor_points() -> Array[Vector3]:
 	if not _waypoint_points.is_empty():
 		return _waypoint_points.duplicate()
 	var bounds := get_waypoint_bounds()
-	var space := get_world_3d().direct_space_state
-	if space == null:
+	var city := get_tree().get_first_node_in_group("game_map") as GameMap
+	if city == null:
 		return []
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(1.2, 2.0, 1.2)
-	var params := PhysicsShapeQueryParameters3D.new()
-	params.shape = shape
-	params.collision_mask = 1
-	var step := 9.0
-	var x := bounds.position.x + step * 0.5
-	while x < bounds.end.x:
-		var z := bounds.position.y + step * 0.5
-		while z < bounds.end.y:
-			params.transform = Transform3D(Basis(), Vector3(x, GameMap.GROUND_Y + 1.25, z))
-			if space.intersect_shape(params, 1).is_empty():
-				_waypoint_points.append(Vector3(x, GameMap.GROUND_Y, z))
-			z += step
-		x += step
+	# Campionamento più fitto nel centro, più rado nelle campagne.
+	for spacing in [18, 5]:
+		var radius := 570 if spacing == 18 else 70
+		for x in range(-radius, radius, spacing):
+			for z in range(-radius, radius, spacing):
+				var street := city.street(Vector3(x, 0, z))
+				if street.is_finite() and bounds.has_point(Vector2(street.x, street.z)):
+					_waypoint_points.append(street)
 	return _waypoint_points.duplicate()
 
 
 func snap_waypoint_to_floor(point: Vector3) -> Vector3:
+	var city := get_tree().get_first_node_in_group("game_map") as GameMap
+	if city == null:
+		return point
 	var bounds := get_waypoint_bounds()
-	var clamped := Vector3(
-		clampf(point.x, bounds.position.x, bounds.end.x),
-		GameMap.GROUND_Y,
-		clampf(point.z, bounds.position.y, bounds.end.y)
-	)
-	# Il punto più vicino davvero calpestabile: le vecchie coordinate delle
-	# missioni finiscono così su una strada, non dentro un palazzo.
+	var clamped := Vector3(clampf(point.x, bounds.position.x, bounds.end.x), 0, clampf(point.z, bounds.position.y, bounds.end.y))
+	var street := city.street(clamped)
+	if street.is_finite():
+		return street
 	var points := get_waypoint_floor_points()
 	if points.is_empty():
-		return clamped
+		return city.get_spawn_point()
 	var best: Vector3 = points[0]
 	var best_d := INF
 	for p: Vector3 in points:
@@ -630,21 +598,9 @@ func _nearest_waypoint_point(from: Vector3, min_distance: float = 0.0) -> Vector
 	return best if best != Vector3.INF else fallback
 
 
-# True se il punto (a quota strada) è libero per un corpo delle dimensioni del
-# giocatore: serve a riconoscere i salvataggi della vecchia scena interna.
 func _is_walkable_city_point(p: Vector3) -> bool:
-	if p.y > GameMap.GROUND_Y + 3.0 or p.y < -2.0:
-		return false
-	var space := get_world_3d().direct_space_state
-	if space == null:
-		return true
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(0.6, 1.2, 0.6)
-	var params := PhysicsShapeQueryParameters3D.new()
-	params.shape = shape
-	params.transform = Transform3D(Basis(), Vector3(p.x, GameMap.GROUND_Y + 0.6, p.z))
-	params.collision_mask = 1
-	return space.intersect_shape(params, 1).is_empty()
+	var city := get_tree().get_first_node_in_group("game_map") as GameMap
+	return city != null and city.is_inside(p) and absf(city.street(p).y - p.y) < 1.0
 
 
 func _apply_graphics() -> void:

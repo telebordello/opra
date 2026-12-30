@@ -6,8 +6,6 @@ extends RefCounted
 # La musica di gameplay passa dal RadioPlayer; i menu possono avere un brano dedicato.
 
 # Scene
-# Tutte le vecchie mappe (città, sanatorio, test, stadio, ospedale, catacombe)
-# sono state rimosse: l'unica scena di gioco è main.tscn.
 const SCENE_CITY := "res://scenes/main.tscn"
 const SCENE_MAIN := SCENE_CITY
 const SCENE_SANATORIO := SCENE_MAIN
@@ -15,7 +13,7 @@ const SCENE_SANATORIO := SCENE_MAIN
 const VFX_BLOOD_SPLAT := "res://assets/effects/vefects/Free Blood VFX/VFX/Particles/Once/VFX_Splat_01_Floor_Once.tscn"
 const TEX_EVOCA_HEAD := "res://assets/packs/zio/hitlerhead_colspec-2.png"
 const SCENE_START_MENU := "res://scenes/menus/start_menu.tscn"
-const SCENE_TEST_MAP := SCENE_MAIN   # vecchia mappa di test rimossa: reset = ricarica main
+const SCENE_TEST_MAP := "res://scenes/test_map.tscn"
 const SCENE_STADIUM := SCENE_MAIN    # vecchio stadio rimosso
 # Menu terminale (da "opra test"): boot -> menu -> pausa/game over, un solo guscio.
 const SCENE_BOOT_TERMINAL := "res://scenes/menus/boot_terminal.tscn"

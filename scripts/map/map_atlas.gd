@@ -2,19 +2,19 @@ class_name MapAtlas
 extends RefCounted
 
 # Atlas cartografico della citta' usato da minimappa e mappa grande (tasto M).
-# La PNG e' generata in editor da scripts/tools/export_map_atlases.gd; le
+# L’ortofoto è ricavata dai settori di San Cataldo. Le
 # coordinate sono in unita' di mondo, piano XZ, e combaciano coi bounds di GameMap.
 
 const TOWN := "town"
 const SANATORIO := "sanatorio"
 
 const PATHS := {
-	TOWN: "res://assets/images/maps/atlas_town.png",
+	TOWN: "res://san_cataldo/atlas.jpg",
 	SANATORIO: "res://assets/images/maps/atlas_sanatorio.png",
 }
 
 const TITLES := {
-	TOWN: "MAP_TITLE",
+	TOWN: "SAN CATALDO",
 	SANATORIO: "SANATORIO",
 }
 
@@ -33,11 +33,15 @@ static func active_key(tree: SceneTree) -> String:
 		var w := tree.get_first_node_in_group("game_world")
 		if w != null:
 			path = w.scene_file_path
+	if path.ends_with("test_map.tscn"):
+		return "test"
 	return SANATORIO if path.contains("sanatorio") else TOWN
 
 
 # Confini della mappa (piano XZ): coincidono con i bounds di GameMap.
 static func bounds_for(tree: SceneTree, around: Vector3) -> Rect2:
+	if active_key(tree) == "test":
+		return Rect2(-22, -22, 44, 44)
 	if active_key(tree) == SANATORIO:
 		# Demo_Free Imersa: AABB reale della mappa (~16x18 m, piano a y=0).
 		return Rect2(Vector2(0.0, -12.1), Vector2(16.1, 18.4))

@@ -108,6 +108,8 @@ static func spawn_roger(host: Node, at: Vector3) -> StoryNpc:
 # lancio, ma il gesto visibile lo fanno le ossa del GLB (play_throw usa la
 # clip di pugno). Nessun mesh e' agganciato ai pivot.
 func _attach_model(path: String) -> bool:
+	if not ResourceLoader.exists(path):
+		return false
 	var packed := load(path) as PackedScene
 	if packed == null:
 		return false

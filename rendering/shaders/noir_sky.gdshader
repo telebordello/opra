@@ -4,6 +4,7 @@ shader_type sky;
 // stelle e luna. Il tempo usa il built-in TIME: nessun uniform cambia ogni frame,
 // così la radiance INCREMENTAL dello sky non si riavvia in continuo.
 
+uniform sampler2D panorama : filter_linear, repeat_enable;
 uniform vec3 sky_top : source_color = vec3(0.16, 0.12, 0.20);
 uniform vec3 sky_horizon : source_color = vec3(0.72, 0.36, 0.20);
 uniform vec3 ground_color : source_color = vec3(0.08, 0.06, 0.08);
@@ -92,6 +93,20 @@ void sky() {
 		cl = mix(cl, warm, (1.0 - smoothstep(0.0, 0.35, up)) * glow * 0.6);
 		cl = mix(cl, cl * (0.55 + 0.9 * lit) + vec3(0.10, 0.11, 0.14) * lit, cinematic * 0.75);
 		col = mix(col, cl, dens * fade * 0.9);
+		// Blend the daylight panorama out at dusk. Keep the game sun as the only disc.
+		float daylight = (1.0-cinematic)*smoothstep(.005,.095,up);
+		vec2 uv_sky = SKY_COORDS;
+		uv_sky.x = fract(uv_sky.x+TIME*.00036);
+		vec3 photo = texture(panorama,uv_sky).rgb;
+		float mask_sun = smoothstep(.01,.055,length((uv_sky-vec2(.60034,.22314))*vec2(1.3,1.)));
+		photo = mix(vec3(.18,.24,.31),min(photo,vec3(.95)),mask_sun);
+		photo *= vec3(2.15,2.38,2.52);
+		col = mix(col,photo,daylight*.90);
+		col = mix(col,vec3(.90,.94,1.0),daylight*smoothstep(.43,.75,n*.68+n2*.32)*fade*.46);
+		if (LIGHT0_ENABLED) {
+			float facing = max(dot(d,LIGHT0_DIRECTION),0.0);
+			col += daylight*LIGHT0_COLOR*(pow(facing,480.)*.72+smoothstep(.99991,.99997,facing)*1.6);
+		}
 		if (stars > 0.01) {
 			vec3 qs = floor(d * 170.0);
 			float h = fract(sin(dot(qs, vec3(12.9898, 78.233, 37.719))) * 43758.5453);

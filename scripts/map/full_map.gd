@@ -14,7 +14,7 @@ signal closed
 const RENDER_MAX_SIDE := 1280.0
 const START_ZOOM := 1.8
 const ZOOM_MIN := 0.8
-const ZOOM_MAX := 6.0
+const ZOOM_MAX := 24.0
 const ENEMY_SHOW_RANGE := 45.0
 const PAN_SPEED := 520.0
 
@@ -282,7 +282,7 @@ func open() -> void:
 	cam.size = bounds.size.y
 	var mid := bounds.get_center()
 	var y := player.global_position.y
-	cam.look_at_from_position(Vector3(mid.x, y + 3.5, mid.y), Vector3(mid.x, y, mid.y), Vector3(0.0, 0.0, -1.0))
+	cam.look_at_from_position(Vector3(mid.x, y + (24.0 if _atlas_key == MapAtlas.TOWN else 3.5), mid.y), Vector3(mid.x, y, mid.y), Vector3(0.0, 0.0, -1.0))
 	view.render_target_update_mode = SubViewport.UPDATE_DISABLED if MapAtlas.using_atlas(map_mat) else SubViewport.UPDATE_ALWAYS
 	map_mat.set_shader_parameter("mode", 0.0)
 	map_mat.set_shader_parameter("map_origin", bounds.position)
@@ -337,7 +337,7 @@ func center_on_player() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("map"):
 		close()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_DELETE:
@@ -445,7 +445,11 @@ func _click(screen_pos: Vector2) -> void:
 			return
 	var w := _screen_to_world(screen_pos)
 	if bounds.has_point(w):
-		player.set_waypoint(Vector3(w.x, player.global_position.y, w.y))
+		var target := Vector3(w.x, player.global_position.y, w.y)
+		var world := get_tree().get_first_node_in_group("game_world")
+		if world != null and world.has_method("snap_waypoint_to_floor"):
+			target = world.call("snap_waypoint_to_floor", target)
+		player.set_waypoint(target)
 
 
 # --- Disegno della mappa --------------------------------------------------
